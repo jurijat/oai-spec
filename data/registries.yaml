@@ -1,0 +1,72 @@
+- slug: extension
+  name: Extension Field Registry
+  shortName: Extensions
+  lead: Specification extension fields (x-…) in use and where they apply.
+  summary: Specification extension fields (x-…) in use and where they apply
+  order: 10
+  columns:
+    - { key: slug, label: Value, kind: slug, width: 260 }
+    - { key: description, label: Description, kind: markdown }
+    - { key: issue, label: Issue, kind: issue, width: 100 }
+- slug: namespace
+  name: Extension Field Namespace Registry
+  shortName: Namespaces
+  lead: Reserved prefixes for extension fields.
+  summary: Reserved prefixes for extension fields
+  order: 12
+  columns:
+    - { key: slug, label: Value, kind: slug, width: 160 }
+    - { key: prefix, label: Prefix, kind: code, width: 160 }
+    - { key: description, label: Description, kind: markdown }
+    - { key: registry, label: Registry, kind: link, width: 100 }
+- slug: format
+  name: Format Registry
+  shortName: Format
+  lead: Values for the format keyword in Schema Objects, with the JSON data type each applies to and where it is defined.
+  summary: Values for the format keyword in Schema Objects
+  order: 20
+  filter: { key: base_type, label: All types }
+  columns:
+    - { key: slug, label: Value, kind: slug, width: 180 }
+    - { key: base_type, label: JSON data type, kind: code, width: 160 }
+    - { key: description, label: Description, kind: markdown }
+    - { key: source, label: Source, kind: link, width: 140 }
+- slug: media-type
+  name: Media Type Registry
+  shortName: Media Types
+  lead: Media types and how they map onto the specification.
+  summary: Media types and how they map onto the specification
+  order: 30
+  columns:
+    - { key: slug, label: Group, kind: slug, width: 180 }
+    - { key: description, label: Description, kind: markdown }
+    - { key: media_types, label: Media Types, kind: list, width: 320 }
+- slug: tag-kind
+  name: Tag Kind Registry
+  shortName: Tag Kinds
+  lead: Values for the kind field of Tag Objects.
+  summary: Values for the kind field of Tag Objects
+  order: 40
+  columns:
+    - { key: slug, label: Value, kind: slug, width: 180 }
+    - { key: description, label: Description, kind: markdown }
+- slug: draft-feature
+  name: Draft Features Registry
+  shortName: Draft Features
+  lead: Features proposed for future versions.
+  summary: Features proposed for future versions
+  order: 50
+  columns:
+    - { key: slug, label: Value, kind: slug, width: 260 }
+    - { key: description, label: Description, kind: markdown }
+    - { key: issue, label: Issue, kind: issue, width: 100 }
+- slug: alternative-schema
+  name: Alternative Schema Type Registry
+  shortName: Alternative Schema
+  lead: Schema languages usable as alternative schemas.
+  summary: Schema languages usable as alternative schemas
+  order: 100
+  columns:
+    - { key: slug, label: Value, kind: slug, width: 180 }
+    - { key: description, label: Description, kind: markdown }
+    - { key: issue, label: Issue, kind: issue, width: 100 }

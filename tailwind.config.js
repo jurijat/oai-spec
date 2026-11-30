@@ -1,0 +1,128 @@
+const token = (name) => `var(--${name})`;
+
+const type = (name, { weight, tracking } = {}) => [
+  token(`${name}-size`),
+  {
+    lineHeight: token(`${name}-line-height`),
+    ...(tracking ? { letterSpacing: token(`${name}-tracking`) } : {}),
+    ...(weight ? { fontWeight: weight } : {}),
+  },
+];
+
+const config = {
+  content: ['./src/**/*.{ts,tsx}'],
+  theme: {
+    screens: {
+      md: '768px',
+      lg: '1024px',
+      xl: '1280px',
+      desk: '1440px',
+      wide: '1920px',
+    },
+    colors: {
+      transparent: 'transparent',
+      current: 'currentColor',
+      bg: {
+        primary: token('color-bg-primary'),
+        secondary: token('color-bg-secondary'),
+        tertiary: token('color-bg-tertiary'),
+        selected: token('color-bg-selected'),
+        'selected-hover': token('color-bg-selected-hover'),
+        'brand-subtle': token('color-bg-brand-subtle'),
+        'info-subtle': token('color-bg-info-subtle'),
+        hover: token('color-bg-hover'),
+      },
+      field: token('color-fill-field-default'),
+      text: {
+        primary: token('color-text-primary'),
+        secondary: token('color-text-secondary'),
+        tertiary: token('color-text-tertiary'),
+        link: token('color-text-link'),
+        selected: token('color-text-selected'),
+      },
+      icon: {
+        primary: token('color-icon-primary'),
+        secondary: token('color-icon-secondary'),
+        disabled: token('color-icon-disabled'),
+        info: token('color-icon-info'),
+      },
+      border: {
+        DEFAULT: token('color-border-default'),
+        subtle: token('color-border-subtle'),
+        input: token('color-border-input'),
+        selected: token('color-border-selected'),
+        info: token('color-border-info'),
+      },
+      scrim: token('color-scrim'),
+    },
+    fontFamily: {
+      sans: token('font-family-sans'),
+      mono: token('font-family-mono'),
+    },
+    fontSize: {
+      h1: type('heading-h1', { weight: '600', tracking: true }),
+      h2: type('heading-h2', { weight: '600', tracking: true }),
+      h3: type('heading-h3', { weight: '600', tracking: true }),
+      h4: type('heading-h4', { weight: '600' }),
+      lead: type('lead'),
+      pointer: type('pointer'),
+      'body-lg': type('body-large'),
+      'body-md': type('body-medium'),
+      'body-sm': type('body-small'),
+      'body-xs': type('body-xsmall'),
+      label: type('label-medium', { weight: '600' }),
+      caption: type('caption', { weight: '600', tracking: true }),
+      overline: type('overline', { weight: '600', tracking: true }),
+      code: type('code-block'),
+      'code-sm': type('code-small'),
+      'code-xs': type('code-xsmall'),
+    },
+    spacing: {
+      0: '0px',
+      px: '1px',
+      0.5: '2px',
+      1: '4px',
+      1.5: '6px',
+      2: '8px',
+      3: '12px',
+      4: '16px',
+      5: '20px',
+      6: '24px',
+      7: '28px',
+      8: '32px',
+      9: '36px',
+      10: '40px',
+      12: '48px',
+      14: '56px',
+      16: '64px',
+      20: '80px',
+      24: '96px',
+    },
+    borderRadius: {
+      none: '0px',
+      '2xs': '2px',
+      xs: '4px',
+      sm: '8px',
+      md: '12px',
+      full: '999px',
+    },
+    extend: {
+      width: {
+        sidebar: '280px',
+        toc: '240px',
+        drawer: '320px',
+      },
+      maxWidth: {
+        prose: '720px',
+        content: '960px',
+        wide: '1200px',
+      },
+      height: { header: 'var(--header-height)', footer: 'var(--footer-height)' },
+      inset: { header: 'var(--header-height)' },
+      zIndex: { header: '30', drawer: '50', dialog: '60' },
+    },
+  },
+  plugins: [],
+};
+
+export default config;

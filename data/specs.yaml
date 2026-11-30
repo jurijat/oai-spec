@@ -1,0 +1,15 @@
+- id: oas
+  name: OpenAPI Specification
+  short: OpenAPI
+  description: A standard, language-agnostic interface description for HTTP APIs.
+  repository: OAI/OpenAPI-Specification
+- id: arazzo
+  name: Arazzo Specification
+  short: Arazzo
+  description: Describes sequences of API calls and their dependencies as workflows.
+  repository: OAI/Arazzo-Specification
+- id: overlay
+  name: Overlay Specification
+  short: Overlay
+  description: A format for repeatable modifications to OpenAPI descriptions.
+  repository: OAI/Overlay-Specification

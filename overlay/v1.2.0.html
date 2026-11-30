@@ -1,0 +1,1557 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="generator" content="ReSpec 37.4.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<style>
+dfn{cursor:pointer}
+.dfn-panel{position:absolute;z-index:35;min-width:300px;max-width:500px;padding:.5em .75em;margin-top:.6em;font-family:"Helvetica Neue",sans-serif;font-size:small;background:#fff;background:var(--indextable-hover-bg,#fff);color:#000;color:var(--text,#000);box-shadow:0 1em 3em -.4em rgba(0,0,0,.3),0 0 1px 1px rgba(0,0,0,.05);box-shadow:0 1em 3em -.4em var(--tocsidebar-shadow,rgba(0,0,0,.3)),0 0 1px 1px var(--tocsidebar-shadow,rgba(0,0,0,.05));border-radius:2px}
+.dfn-panel:not(.docked)>.caret{position:absolute;top:-9px}
+.dfn-panel:not(.docked)>.caret::after,.dfn-panel:not(.docked)>.caret::before{content:"";position:absolute;border:10px solid transparent;border-top:0;border-bottom:10px solid #fff;border-bottom-color:var(--indextable-hover-bg,#fff);top:0}
+.dfn-panel:not(.docked)>.caret::before{border-bottom:9px solid #a2a9b1;border-bottom-color:var(--indextable-hover-bg,#a2a9b1)}
+.dfn-panel *{margin:0}
+.dfn-panel b{display:block;color:#000;color:var(--text,#000);margin-top:.25em}
+.dfn-panel ul a[href]{color:#333;color:var(--text,#333)}
+.dfn-panel>div{display:flex}
+.dfn-panel a.self-link{font-weight:700;margin-right:auto}
+.dfn-panel .marker{padding:.1em;margin-left:.5em;border-radius:.2em;text-align:center;white-space:nowrap;font-size:90%;color:#040b1c}
+.dfn-panel .marker.dfn-exported{background:#d1edfd;box-shadow:0 0 0 .125em #1ca5f940}
+.dfn-panel .marker.idl-block{background:#8ccbf2;box-shadow:0 0 0 .125em #0670b161}
+.dfn-panel .marker.cddl-block{background:#8ccbf2;box-shadow:0 0 0 .125em #0670b161}
+.dfn-panel a:not(:hover){text-decoration:none!important;border-bottom:none!important}
+.dfn-panel a[href]:hover{border-bottom-width:1px}
+.dfn-panel ul{padding:0}
+.dfn-panel li{margin-left:1em}
+.dfn-panel.docked{position:fixed;left:.5em;top:unset;bottom:2em;margin:0 auto;max-width:calc(100vw - .75em * 2 - .5em - .2em * 2);max-height:30vh;overflow:auto}
+</style>
+
+
+
+
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=UA-831873-42"></script>
+
+<script>
+ window.dataLayer = window.dataLayer || [];
+ function gtag(){dataLayer.push(arguments);}
+ gtag('js', new Date());
+ gtag('config', 'UA-831873-42');
+</script>
+
+
+<title>Overlay Specification v1.2.0</title>
+<meta name="description" content="The OpenAPI Overlay Specification defines a document format for information that augments an existing OpenAPI description yet remains separate from the OpenAPI description's source document(s).">
+
+<meta name="color-scheme" content="light dark">
+<style id="respec-mainstyle">
+@keyframes pop{
+0%{transform:scale(1,1)}
+25%{transform:scale(1.25,1.25);opacity:.75}
+100%{transform:scale(1,1)}
+}
+a.internalDFN{color:inherit;border-bottom:1px solid #99c;text-decoration:none}
+a.externalDFN{color:inherit;border-bottom:1px dotted #ccc;text-decoration:none}
+a.bibref{text-decoration:none}
+.respec-offending-element:target{animation:pop .25s ease-in-out 0s 1}
+.respec-offending-element,a[href].respec-offending-element{text-decoration:red wavy underline}
+@supports not (text-decoration:red wavy underline){
+.respec-offending-element:not(pre){display:inline-block}
+.respec-offending-element{background:url(data:image/gif;base64,R0lGODdhBAADAPEAANv///8AAP///wAAACwAAAAABAADAEACBZQjmIAFADs=) bottom repeat-x}
+}
+#references :target{background:#eaf3ff;animation:pop .4s ease-in-out 0s 1}
+@media (prefers-color-scheme:dark){
+#references :target{background:color-mix(in srgb, #eaf3ff 15%, transparent)}
+}
+body:has(input[name=color-scheme][value=dark]:checked) #references :target{background:color-mix(in srgb, #eaf3ff 15%, transparent)}
+cite .bibref{font-style:italic}
+a[href].orcid{padding-left:4px;padding-right:4px}
+a[href].orcid>svg{margin-bottom:-2px}
+ol.tof,ul.tof{list-style:none outside none}
+.caption{margin-top:.5em;font-style:italic}
+#issue-summary>ul{column-count:2}
+#issue-summary li{list-style:none}
+details.respec-tests-details{margin-left:1em;display:inline-block;vertical-align:top}
+details.respec-tests-details>*{padding-right:2em}
+details.respec-tests-details[open]{z-index:999999;position:absolute;border:thin solid #cad3e2;border-radius:.3em;background-color:#fff;padding-bottom:.5em}
+details.respec-tests-details[open]>summary{border-bottom:thin solid #cad3e2;padding-left:1em;margin-bottom:1em;line-height:2em}
+details.respec-tests-details>ul{width:100%;margin-top:-.3em}
+details.respec-tests-details>li{padding-left:1em}
+.self-link:hover{opacity:1;text-decoration:none;background-color:transparent}
+aside.example .marker>a.self-link{color:inherit}
+.header-wrapper{display:flex;align-items:baseline}
+:is(h2,h3,h4,h5,h6):not(:where(#toc>h2,#abstract>h2,#sotd>h2,.head>h2)):has(+a.self-link){position:relative;left:-.5em}
+:is(h2,h3,h4,h5,h6):not(:where(#toch2))+a.self-link{color:inherit;order:-1;position:relative;left:-1.1em;font-size:1rem;opacity:.8;text-decoration:none}
+:is(h2,h3,h4,h5,h6)+a.self-link::before{content:"§"}
+:is(h2,h3)+a.self-link{top:-.2em}
+:is(h2,h3)+a.self-link::before{color:var(--heading-text)}
+@media (max-width:767px){
+dd{margin-left:0}
+}
+@media print{
+.removeOnSave{display:none}
+}
+body:has(input[name=color-scheme][value=light]:checked),head:not(:has(meta[name=color-scheme][content~=dark]))+body{color-scheme:light}
+body:has(input[name=color-scheme][value=dark]:checked){color-scheme:dark}
+</style>
+
+<link rel="canonical" href="https://spec.openapis.org/overlay/v1.2.0.html">
+<style>
+var:hover{text-decoration:underline;cursor:pointer}
+var.respec-hl{color:var(--color,#000);background-color:var(--bg-color);box-shadow:0 0 0 2px var(--bg-color)}
+@media (prefers-color-scheme:dark){
+var.respec-hl{filter:saturate(.9) brightness(.9)}
+}
+var.respec-hl-c1{--bg-color:#f4d200}
+var.respec-hl-c2{--bg-color:#ff87a2}
+var.respec-hl-c3{--bg-color:#96e885}
+var.respec-hl-c4{--bg-color:#3eeed2}
+var.respec-hl-c5{--bg-color:#eacfb6}
+var.respec-hl-c6{--bg-color:#82ddff}
+var.respec-hl-c7{--bg-color:#ffbcf2}
+@media print{
+var.respec-hl{background:0 0;color:#000;box-shadow:unset}
+}
+</style>
+<style>
+var[data-type]{position:relative}
+var[data-type]::after,var[data-type]::before{position:absolute;left:50%;top:-6px;opacity:0;transition:opacity .4s;pointer-events:none}
+var[data-type]::before{content:"";transform:translateX(-50%);border-width:4px 6px 0 6px;border-style:solid;border-color:transparent;border-top-color:#222}
+var[data-type]::after{content:attr(data-type);transform:translateX(-50%) translateY(-100%);background:#222;text-align:center;font-family:"Dank Mono","Fira Code",monospace;font-style:normal;padding:6px;border-radius:3px;color:#daca88;text-indent:0;font-weight:400}
+var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
+</style>
+<script id="initialUserConfig" type="application/json">{
+  "specStatus": "base",
+  "latestVersion": "https://spec.openapis.org/overlay/latest.html",
+  "thisVersion": "https://spec.openapis.org/overlay/v1.2.0.html",
+  "canonicalURI": "https://spec.openapis.org/overlay/v1.2.0.html",
+  "editors": [
+    {
+      "name": "Lorna Mitchell "
+    },
+    {
+      "name": "Mike Kistler "
+    },
+    {
+      "name": "Ralf Handl "
+    },
+    {
+      "name": "Vincent Biret "
+    }
+  ],
+  "formerEditors": [
+    {
+      "name": "Darrel Miller "
+    },
+    {
+      "name": "Greg Dennis "
+    },
+    {
+      "name": "Kevin Swiber "
+    },
+    {
+      "name": "Mike Ralphson "
+    },
+    {
+      "name": "Ron Ratovsky "
+    }
+  ],
+  "publishDate": "2026-09-22T00:00:00.000Z",
+  "subtitle": "Version 1.2.0",
+  "edDraftURI": "https://github.com/OAI/Overlay-Specification/",
+  "shortName": "OAI Overlay",
+  "historyURI": null,
+  "lint": false,
+  "logos": [
+    {
+      "src": "https://raw.githubusercontent.com/OAI/OpenAPI-Style-Guide/master/graphics/bitmap/OpenAPI_Logo_Pantone.png",
+      "alt": "OpenAPI Initiative",
+      "height": 48,
+      "url": "https://openapis.org/"
+    }
+  ],
+  "otherLinks": [
+    {
+      "key": "Other versions:",
+      "data": [
+        {
+          "href": "https://spec.openapis.org/overlay/v1.1.0.html"
+        },
+        {
+          "href": "https://spec.openapis.org/overlay/v1.0.0.html"
+        }
+      ]
+    },
+    {
+      "key": "Participate",
+      "data": [
+        {
+          "value": "GitHub OAI/Overlay-Specification",
+          "href": "https://github.com/OAI/Overlay-Specification/"
+        },
+        {
+          "value": "File a bug",
+          "href": "https://github.com/OAI/Overlay-Specification/issues"
+        },
+        {
+          "value": "Commit history",
+          "href": "https://github.com/OAI/Overlay-Specification/commits/main/versions/1.2.0.md"
+        },
+        {
+          "value": "Pull requests",
+          "href": "https://github.com/OAI/Overlay-Specification/pulls"
+        }
+      ]
+    }
+  ],
+  "publishISODate": "2026-09-22T00:00:00.000Z",
+  "generatedSubtitle": "22 September 2026"
+}</script>
+<link rel="stylesheet" href="https://www.w3.org/StyleSheets/TR/2021/base.css">
+<link rel="stylesheet" href="https://www.w3.org/StyleSheets/TR/2021/dark.css" media="(prefers-color-scheme: dark)"></head>
+<body class="h-entry"><div class="head">
+    <p class="logos"><a class="logo" href="https://openapis.org/"><img crossorigin="" alt="OpenAPI Initiative" height="48" src="https://raw.githubusercontent.com/OAI/OpenAPI-Style-Guide/master/graphics/bitmap/OpenAPI_Logo_Pantone.png">
+  </a></p>
+    <h1 id="title" class="title">Overlay Specification v1.2.0</h1> <h2 id="subtitle" class="subtitle">Version 1.2.0</h2>
+    <p id="w3c-state"> <time class="dt-published" datetime="2026-09-22">22 September 2026</time></p>
+    <details open="">
+      <summary>More details about this document</summary>
+      <dl>
+        <dt>This version:</dt><dd>
+                  <a class="u-url" href="https://spec.openapis.org/overlay/v1.2.0.html">https://spec.openapis.org/overlay/v1.2.0.html</a>
+                </dd>
+        <dt>Latest published version:</dt><dd>
+                  <a href="https://spec.openapis.org/overlay/latest.html">https://spec.openapis.org/overlay/latest.html</a>
+                </dd>
+        <dt>Latest editor's draft:</dt><dd><a href="https://github.com/OAI/Overlay-Specification/">https://github.com/OAI/Overlay-Specification/</a></dd>
+        
+        
+        
+        
+        
+        
+        <dt>
+                  Editors:
+                </dt><dd class="editor p-author h-card vcard">
+    <span class="p-name fn">Lorna Mitchell </span>
+  </dd><dd class="editor p-author h-card vcard">
+    <span class="p-name fn">Mike Kistler </span>
+  </dd><dd class="editor p-author h-card vcard">
+    <span class="p-name fn">Ralf Handl </span>
+  </dd><dd class="editor p-author h-card vcard">
+    <span class="p-name fn">Vincent Biret </span>
+  </dd>
+        <dt>
+                  Former editors:
+                </dt><dd class="editor p-author h-card vcard">
+    <span class="p-name fn">Darrel Miller </span>
+  </dd><dd class="editor p-author h-card vcard">
+    <span class="p-name fn">Greg Dennis </span>
+  </dd><dd class="editor p-author h-card vcard">
+    <span class="p-name fn">Kevin Swiber </span>
+  </dd><dd class="editor p-author h-card vcard">
+    <span class="p-name fn">Mike Ralphson </span>
+  </dd><dd class="editor p-author h-card vcard">
+    <span class="p-name fn">Ron Ratovsky </span>
+  </dd>
+        
+        
+        
+        <dt>Other versions:</dt><dd>
+    <a href="https://spec.openapis.org/overlay/v1.1.0.html">https://spec.openapis.org/overlay/v1.1.0.html</a>
+  </dd><dd>
+    <a href="https://spec.openapis.org/overlay/v1.0.0.html">https://spec.openapis.org/overlay/v1.0.0.html</a>
+  </dd><dt>Participate</dt><dd>
+    <a href="https://github.com/OAI/Overlay-Specification/">GitHub OAI/Overlay-Specification</a>
+  </dd><dd>
+    <a href="https://github.com/OAI/Overlay-Specification/issues">File a bug</a>
+  </dd><dd>
+    <a href="https://github.com/OAI/Overlay-Specification/commits/main/versions/1.2.0.md">Commit history</a>
+  </dd><dd>
+    <a href="https://github.com/OAI/Overlay-Specification/pulls">Pull requests</a>
+  </dd>
+      </dl>
+    </details>
+    
+    
+    <p class="copyright">Copyright © 2026 the Linux Foundation</p>
+    <hr title="Separator for header">
+  </div><style>
+#respec-ui {     visibility: hidden; }  #title {     color: #578000; }  #subtitle {     color: #578000; }  .dt-published {     color: #578000; }  .dt-published::before {     content: "Published "; }  h1, h2, h3, h4, h5, h6 {     color: #578000;     font-weight: normal;     font-style: normal; }  a[href] {     color: #45512c; }  body:not(.toc-inline) #toc h2 {     color: #45512c; }  table {     display: block;     width: 100%;     overflow: auto; }  table th {     font-weight: 600; }  table th, table td {     padding: 6px 13px;     border: 1px solid #dfe2e5; }  table tr {     background-color: #fff;     border-top: 1px solid #c6cbd1; }  table tr:nth-child(2n) {     background-color: #f6f8fa; }  pre {     background-color: #f6f8fa !important; }  code {     color: #c83500 }  th code {     color: inherit }  a.bibref {     text-decoration: underline; }  body.darkmode {     --toclink-underline: #6a9000;     --toclink-visited-underline: #fff; }  body.darkmode a, body.darkmode .tocxref, body.darkmode .u-url {     color: #6a9000; }  body.darkmode code {     color: #e66c33; }  body.darkmode:not(.toc-inline) #toc h2, body.darkmode h1, body.darkmode h2, body.darkmode h3, body.darkmode h4, body.darkmode h5, body.darkmode h6, body.darkmode #title, body.darkmode #subtitle, body.darkmode .toc-inline, body.darkmode .dt-published {     color: #7bb01c; }  body.darkmode pre, body.darkmode table tr:nth-child(2n), body.darkmode table tr {     background-color: #1e1e1e !important;     color: #dcdcdc; }  body.darkmode img {     background: transparent; }  body.darkmode .logo img {     display: none; }  body.darkmode .logo::before {     content: "";     display: inline-block;     height: 48px;     width: 175px;     background: url("https://raw.githubusercontent.com/OAI/OpenAPI-Style-Guide/refs/heads/main/graphics/bitmap/OpenAPI_Logo_Pantone.png") no-repeat center / contain;     vertical-align: middle; }  /** This contains the content of the https://www.w3.org/StyleSheets/TR/2021/dark.css file */ body.darkmode {     --text: #ddd;     --bg: black;      /* Absolute URLs due to https://bugs.webkit.org/show_bug.cgi?id=230243 */     --unofficial-watermark: url(https://www.w3.org/StyleSheets/TR/2021/logos/UD-watermark-dark-unofficial);     --draft-watermark: url(https://www.w3.org/StyleSheets/TR/2021/logos/UD-watermark-dark-draft);      --logo-bg: #1a5e9a;     --logo-active-bg: #c00;     --logo-text: white;      --tocnav-normal-text: #999;     --tocnav-normal-bg: var(--bg);     --tocnav-hover-text: var(--tocnav-normal-text);     --tocnav-hover-bg: #080808;     --tocnav-active-text: #f44;     --tocnav-active-bg: var(--tocnav-normal-bg);      --tocsidebar-text: var(--text);     --tocsidebar-bg: #080808;     --tocsidebar-shadow: rgba(255,255,255,.1);     --tocsidebar-heading-text: hsla(203,20%,40%,.7);      --toclink-text: var(--text);     --toclink-underline: #6af;     --toclink-visited-text: var(--toclink-text);     --toclink-visited-underline: #054572;      --heading-text: #8af;      --hr-text: var(--text);      --algo-border: #456;      --del-text: #f44;     --del-bg: transparent;     --ins-text: #4a4;     --ins-bg: transparent;      --a-normal-text: #6af;     --a-normal-underline: #555;     --a-visited-text: var(--a-normal-text);     --a-visited-underline: var(--a-normal-underline);     --a-hover-bg: rgba(25%, 25%, 25%, .2);     --a-active-text: #f44;     --a-active-underline: var(--a-active-text);      --borderedblock-bg: rgba(255, 255, 255, .05);      --blockquote-border: silver;     --blockquote-bg: var(--borderedblock-bg);     --blockquote-text: currentcolor;      --issue-border: #e05252;     --issue-bg: var(--borderedblock-bg);     --issue-text: var(--text);     --issueheading-text: hsl(0deg, 70%, 70%);      --example-border: hsl(50deg, 90%, 60%);     --example-bg: var(--borderedblock-bg);     --example-text: var(--text);     --exampleheading-text: hsl(50deg, 70%, 70%);      --note-border: hsl(120deg, 100%, 35%);     --note-bg: var(--borderedblock-bg);     --note-text: var(--text);     --noteheading-text: hsl(120, 70%, 70%);     --notesummary-underline: silver;      --advisement-border: orange;     --advisement-bg: #222218;     --advisement-text: var(--text);     --advisementheading-text: #f84;      --amendment-border: #330099;     --amendment-bg: var(--borderedblock-bg);     --amendment-text: var(--text);     --amendmentheading-text: #a086ff;      --amendment-border: #330099;     --amendment-bg: #080010;     --amendment-text: var(--text);     --amendmentheading-text: #cc00ff;      --warning-border: red;     --warning-bg: hsla(40,100%,20%,0.95);     --warning-text: var(--text);      --def-border: #8ccbf2;     --def-bg: #080818;     --def-text: var(--text);     --defrow-border: #136;      --datacell-border: silver;      --indexinfo-text: #aaa;      --indextable-hover-text: var(--text);     --indextable-hover-bg: #181818;      --outdatedspec-bg: rgba(255, 255, 255, .5);     --outdatedspec-text: black;     --outdated-bg: maroon;     --outdated-text: white;     --outdated-shadow: red;      --editedrec-bg: darkorange; }/**  * GitHub Gist Theme  * Author : Louis Barranqueiro - https://github.com/LouisBarranqueiro  */  .hljs {   display: block;   background: white;   padding: 0.5em;   color: #333333;   overflow-x: auto; }  .hljs-comment, .hljs-meta {   color: #727070; }  .hljs-string, .hljs-variable, .hljs-template-variable, .hljs-strong, .hljs-emphasis, .hljs-quote {   color: #c74700; }  .hljs-number {   color: #005e5e; }  .hljs-keyword, .hljs-selector-tag, .hljs-type {   color: #a71d5d; }  .hljs-literal, .hljs-symbol, .hljs-bullet, .hljs-attribute {   color: #007aa2; }  .hljs-section, .hljs-name {   color: #4b7c46; }  .hljs-tag {   color: #333333; }  .hljs-title, .hljs-attr, .hljs-selector-id, .hljs-selector-class, .hljs-selector-attr, .hljs-selector-pseudo {   color: #795da3; }  .hljs-addition {   color: #55a532;   background-color: #eaffea; }  .hljs-deletion {   color: #bd2c00;   background-color: #ffecec; }  .hljs-link {   text-decoration: underline; } 
+</style><section class="notoc introductory" id="abstract"><h2>What is the OAI Overlay?</h2>The Overlay Specification defines a document format for information that augments an existing [<cite><a class="bibref" data-link-type="biblio" href="#bib-openapi" title="OpenAPI Specification">OpenAPI</a></cite>] description yet remains separate from the OpenAPI description's source document(s).</section><section class="override introductory notoc" id="sotd" data-max-toc="0"><h2>Status of This Document</h2>The source-of-truth for this specification is the HTML file referenced above as <em>This version</em>.</section><nav id="toc"><h2 class="introductory" id="table-of-contents">Table of Contents</h2><ol class="toc"><li class="tocline"><a class="tocxref" href="#overlay-specification"><bdi class="secno">1. </bdi>Overlay Specification</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#conformance"><bdi class="secno">1.1 </bdi>Version 1.2.0</a></li></ol></li><li class="tocline"><a class="tocxref" href="#introduction"><bdi class="secno">2. </bdi>Introduction</a></li><li class="tocline"><a class="tocxref" href="#definitions"><bdi class="secno">3. </bdi><span>Definitions</span></a><ol class="toc"><li class="tocline"><a class="tocxref" href="#overlay"><bdi class="secno">3.1 </bdi><span>Overlay</span></a></li></ol></li><li class="tocline"><a class="tocxref" href="#specification"><bdi class="secno">4. </bdi>Specification</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#versions"><bdi class="secno">4.1 </bdi>Versions</a></li><li class="tocline"><a class="tocxref" href="#format"><bdi class="secno">4.2 </bdi>Format</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#json-and-yaml-compatibility"><bdi class="secno">4.2.1 </bdi>JSON and YAML Compatibility</a></li><li class="tocline"><a class="tocxref" href="#case-sensitivity"><bdi class="secno">4.2.2 </bdi>Case Sensitivity</a></li><li class="tocline"><a class="tocxref" href="#rich-text-formatting"><bdi class="secno">4.2.3 </bdi>Rich Text Formatting</a></li></ol></li><li class="tocline"><a class="tocxref" href="#parsing-documents"><bdi class="secno">4.3 </bdi>Parsing Documents</a></li><li class="tocline"><a class="tocxref" href="#relative-references-in-uris"><bdi class="secno">4.4 </bdi>Relative References in URIs</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#establishing-the-base-uri"><bdi class="secno">4.4.1 </bdi>Establishing the Base URI</a></li><li class="tocline"><a class="tocxref" href="#resolving-uri-fragments"><bdi class="secno">4.4.2 </bdi>Resolving URI Fragments</a></li><li class="tocline"><a class="tocxref" href="#relative-uri-references-in-commonmark-fields"><bdi class="secno">4.4.3 </bdi>Relative URI References in CommonMark Fields</a></li></ol></li><li class="tocline"><a class="tocxref" href="#schema"><bdi class="secno">4.5 </bdi>Schema</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#overlay-object"><bdi class="secno">4.5.1 </bdi>Overlay Object</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#fixed-fields"><bdi class="secno">4.5.1.1 </bdi>Fixed Fields</a></li></ol></li><li class="tocline"><a class="tocxref" href="#info-object"><bdi class="secno">4.5.2 </bdi>Info Object</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#fixed-fields-0"><bdi class="secno">4.5.2.1 </bdi>Fixed Fields</a></li></ol></li><li class="tocline"><a class="tocxref" href="#components-object"><bdi class="secno">4.5.3 </bdi>Components Object</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#fixed-fields-1"><bdi class="secno">4.5.3.1 </bdi>Fixed Fields</a></li></ol></li><li class="tocline"><a class="tocxref" href="#action-object"><bdi class="secno">4.5.4 </bdi>Action Object</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#fixed-fields-2"><bdi class="secno">4.5.4.1 </bdi>Fixed Fields</a></li></ol></li><li class="tocline"><a class="tocxref" href="#reusable-action-object"><bdi class="secno">4.5.5 </bdi>Reusable Action Object</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#fixed-fields-3"><bdi class="secno">4.5.5.1 </bdi>Fixed fields</a></li></ol></li><li class="tocline"><a class="tocxref" href="#reusable-action-reference-object"><bdi class="secno">4.5.6 </bdi>Reusable Action Reference Object</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#fixed-fields-4"><bdi class="secno">4.5.6.1 </bdi>Fixed fields</a></li></ol></li></ol></li><li class="tocline"><a class="tocxref" href="#examples"><bdi class="secno">4.6 </bdi>Examples</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#structured-overlay-example"><bdi class="secno">4.6.1 </bdi>Structured Overlay Example</a></li><li class="tocline"><a class="tocxref" href="#targeted-overlay-example"><bdi class="secno">4.6.2 </bdi>Targeted Overlay Example</a></li><li class="tocline"><a class="tocxref" href="#wildcard-overlay-example"><bdi class="secno">4.6.3 </bdi>Wildcard Overlay Example</a></li><li class="tocline"><a class="tocxref" href="#array-modification-examples"><bdi class="secno">4.6.4 </bdi>Array Modification Examples</a></li><li class="tocline"><a class="tocxref" href="#traits-example"><bdi class="secno">4.6.5 </bdi>Traits Example</a></li><li class="tocline"><a class="tocxref" href="#copy-example"><bdi class="secno">4.6.6 </bdi>Copy Example</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#simple-copy"><bdi class="secno">4.6.6.1 </bdi>Simple Copy</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#source-description"><bdi class="secno">4.6.6.1.1 </bdi>Source Description</a></li><li class="tocline"><a class="tocxref" href="#overlay-0"><bdi class="secno">4.6.6.1.2 </bdi>Overlay</a></li><li class="tocline"><a class="tocxref" href="#result-description"><bdi class="secno">4.6.6.1.3 </bdi>Result Description</a></li></ol></li><li class="tocline"><a class="tocxref" href="#ensure-the-target-exists-and-copy"><bdi class="secno">4.6.6.2 </bdi>Ensure the Target Exists and Copy</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#source-description-0"><bdi class="secno">4.6.6.2.1 </bdi>Source Description</a></li><li class="tocline"><a class="tocxref" href="#overlay-1"><bdi class="secno">4.6.6.2.2 </bdi>Overlay</a></li><li class="tocline"><a class="tocxref" href="#result-description-0"><bdi class="secno">4.6.6.2.3 </bdi>Result Description</a></li></ol></li><li class="tocline"><a class="tocxref" href="#move-example"><bdi class="secno">4.6.6.3 </bdi>Move Example</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#source-description-1"><bdi class="secno">4.6.6.3.1 </bdi>Source Description</a></li><li class="tocline"><a class="tocxref" href="#overlay-2"><bdi class="secno">4.6.6.3.2 </bdi>Overlay</a></li><li class="tocline"><a class="tocxref" href="#result-description-1"><bdi class="secno">4.6.6.3.3 </bdi>Result Description</a></li></ol></li><li class="tocline"><a class="tocxref" href="#reusable-action-reference-example-overrides"><bdi class="secno">4.6.6.4 </bdi>Reusable Action Reference Example - Overrides</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#source-description-2"><bdi class="secno">4.6.6.4.1 </bdi>Source Description</a></li><li class="tocline"><a class="tocxref" href="#overlay-3"><bdi class="secno">4.6.6.4.2 </bdi>Overlay</a></li><li class="tocline"><a class="tocxref" href="#result-description-2"><bdi class="secno">4.6.6.4.3 </bdi>Result Description</a></li></ol></li></ol></li></ol></li><li class="tocline"><a class="tocxref" href="#specification-extensions"><bdi class="secno">4.7 </bdi>Specification Extensions</a></li><li class="tocline"><a class="tocxref" href="#file-naming-convention"><bdi class="secno">4.8 </bdi>File Naming Convention</a></li><li class="tocline"><a class="tocxref" href="#rfc9535-compliance"><bdi class="secno">4.9 </bdi>RFC9535 Compliance</a></li><li class="tocline"><a class="tocxref" href="#comments-in-openapi-descriptions"><bdi class="secno">4.10 </bdi>Comments in OpenAPI Descriptions</a></li></ol></li><li class="tocline"><a class="tocxref" href="#appendix-a-revision-history"><bdi class="secno">A. </bdi>Appendix A: Revision History</a></li><li class="tocline"><a class="tocxref" href="#appendix-b-examples-of-base-uri-determination-and-identifier-resolution"><bdi class="secno">B. </bdi>Appendix B: Examples of Base URI Determination and Identifier Resolution</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#base-uri-within-content-using-self"><bdi class="secno">B.1 </bdi>Base URI Within Content (Using <code>$self</code>)</a></li><li class="tocline"><a class="tocxref" href="#base-uri-from-the-retrieval-uri-no-self"><bdi class="secno">B.2 </bdi>Base URI From the Retrieval URI (No <code>$self</code>)</a></li><li class="tocline"><a class="tocxref" href="#base-uri-from-encapsulating-entity"><bdi class="secno">B.3 </bdi>Base URI From Encapsulating Entity</a></li><li class="tocline"><a class="tocxref" href="#application-specific-default-base-uri"><bdi class="secno">B.4 </bdi>Application-Specific Default Base URI</a></li><li class="tocline"><a class="tocxref" href="#resolving-relative-self"><bdi class="secno">B.5 </bdi>Resolving Relative <code>$self</code></a></li><li class="tocline"><a class="tocxref" href="#why-potential-target-documents-should-be-checked-for-self"><bdi class="secno">B.6 </bdi>Why Potential Target Documents Should Be Checked for <code>$self</code></a></li></ol></li><li class="tocline"><a class="tocxref" href="#references"><bdi class="secno">C. </bdi>References</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#normative-references"><bdi class="secno">C.1 </bdi>Normative references</a></li></ol></li></ol></nav>
+<section id="overlay-specification"><div class="header-wrapper"><h2 id="x1-overlay-specification"><bdi class="secno">1. </bdi>Overlay Specification</h2><a class="self-link" href="#overlay-specification" aria-label="Permalink for Section 1."></a></div>
+<section class="override" id="conformance"><div class="header-wrapper"><h3 id="x1-1-version-1-2-0"><bdi class="secno">1.1 </bdi>Version 1.2.0</h3><a class="self-link" href="#conformance" aria-label="Permalink for Section 1.1"></a></div>
+<p>The key words “<em class="rfc2119">MUST</em>”, “<em class="rfc2119">MUST NOT</em>”, “<em class="rfc2119">REQUIRED</em>”, “<em class="rfc2119">SHALL</em>”, “<em class="rfc2119">SHALL NOT</em>”, “<em class="rfc2119">SHOULD</em>”, “<em class="rfc2119">SHOULD NOT</em>”, “<em class="rfc2119">RECOMMENDED</em>”, “<em class="rfc2119">NOT RECOMMENDED</em>”, “<em class="rfc2119">MAY</em>”, and “<em class="rfc2119">OPTIONAL</em>” in this document are to be interpreted as described in <a href="https://tools.ietf.org/html/bcp14">BCP 14</a> [<cite><a class="bibref" data-link-type="biblio" href="#bib-rfc2119" title="Key words for use in RFCs to Indicate Requirement Levels">RFC2119</a></cite>] [<cite><a class="bibref" data-link-type="biblio" href="#bib-rfc8174" title="Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words">RFC8174</a></cite>] when, and only when, they appear in all capitals, as shown here.</p>
+<p>This document is licensed under <a href="https://www.apache.org/licenses/LICENSE-2.0.html">The Apache License, Version 2.0</a>.</p>
+</section></section><section id="introduction"><div class="header-wrapper"><h2 id="x2-introduction"><bdi class="secno">2. </bdi>Introduction</h2><a class="self-link" href="#introduction" aria-label="Permalink for Section 2."></a></div>
+<p>The Overlay Specification is a companion to the [<cite><a class="bibref" data-link-type="biblio" href="#bib-openapi" title="OpenAPI Specification">OpenAPI</a></cite>] Specification.
+An Overlay describes a set of changes to be applied or “overlaid” onto an existing OpenAPI description.</p>
+<p>The main purpose of the Overlay Specification is to provide a way to repeatably apply transformations to one or many OpenAPI descriptions. Use cases include updating descriptions, adding metadata to be consumed by another tool, or removing certain elements from an API description before sharing it with partners. An Overlay may be specific to a single OpenAPI description or be designed to apply the same transform to any OpenAPI description.</p>
+</section><section id="definitions"><div class="header-wrapper"><h2 id="x3-definitions"><bdi class="secno">3. </bdi><dfn id="dfn-definitions" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Definitions</dfn></h2><a class="self-link" href="#definitions" aria-label="Permalink for Section 3."></a></div>
+<section id="overlay"><div class="header-wrapper"><h3 id="x3-1-overlay"><bdi class="secno">3.1 </bdi><dfn id="dfn-overlay" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Overlay</dfn></h3><a class="self-link" href="#overlay" aria-label="Permalink for Section 3.1"></a></div>
+<p>An Overlay is represented in JSON or YAML and contains <a href="#overlay-actions">actions</a> that are applied in order to an [<cite><a class="bibref" data-link-type="biblio" href="#bib-openapi" title="OpenAPI Specification">OpenAPI</a></cite>] description. Each action uses a target expressed as a <cite><a class="bibref" data-link-type="biblio" href="#bib-rfc9535" title="JSONPath: Query Expressions for JSON">RFC9535 JSONPath</a></cite> query expression to identify where changes apply. <a href="#reusable-action-object">Reusable actions</a> may be used to reduce duplication through references.</p>
+</section></section><section id="specification"><div class="header-wrapper"><h2 id="x4-specification"><bdi class="secno">4. </bdi>Specification</h2><a class="self-link" href="#specification" aria-label="Permalink for Section 4."></a></div>
+<section id="versions"><div class="header-wrapper"><h3 id="x4-1-versions"><bdi class="secno">4.1 </bdi>Versions</h3><a class="self-link" href="#versions" aria-label="Permalink for Section 4.1"></a></div>
+<p>The Overlay Specification is versioned using a <code>major</code>.<code>minor</code>.<code>patch</code> versioning scheme. The <code>major</code>.<code>minor</code> portion of the version string (for example 1.0) <em class="rfc2119">SHALL</em> designate the Overlay feature set. <code>patch</code> versions address errors in, or provide clarifications to, this document, not the feature set. The patch version <em class="rfc2119">SHOULD NOT</em> be considered by tooling, making no distinction between 1.0.0 and 1.0.1 for example.</p>
+<p><strong>Note:</strong> Version 1.0.0 of the Overlay Specification was released after spending some time in draft and being implemented by a few early-adopting tool providers. Check with your tool provider for the details of what is supported in each tool.</p>
+</section><section id="format"><div class="header-wrapper"><h3 id="x4-2-format"><bdi class="secno">4.2 </bdi>Format</h3><a class="self-link" href="#format" aria-label="Permalink for Section 4.2"></a></div>
+<p>An Overlay that conforms to the Overlay Specification is itself a JSON object, which may be represented either in <cite><a class="bibref" data-link-type="biblio" href="#bib-rfc8259" title="The JavaScript Object Notation (JSON) Data Interchange Format">JSON</a></cite> or <cite><a class="bibref" data-link-type="biblio" href="#bib-yaml" title="YAML Ain’t Markup Language (YAML™) Version 1.2">YAML</a></cite> format. Examples in this specification will be shown in YAML for brevity.</p>
+<p>Implementations <em class="rfc2119">MUST</em> support applying either JSON or YAML Overlay documents to
+<cite><a class="bibref" data-link-type="biblio" href="#bib-openapi" title="OpenAPI Specification">OpenAPI</a></cite> descriptions
+represented in either YAML or JSON format.</p>
+<p>All field names in the specification are <strong>case sensitive</strong>.
+This includes all fields that are used as keys in a map, except where explicitly noted that keys are <strong>case insensitive</strong>.</p>
+<p>The Overlay <a href="#schema">schema</a> defines two types of fields: <em>fixed fields</em>, which have a declared name, and <em>patterned fields</em>, which have a declared pattern for the field name.</p>
+<p>Patterned fields <em class="rfc2119">MUST</em> have unique names within the containing object.</p>
+<section id="json-and-yaml-compatibility"><div class="header-wrapper"><h4 id="x4-2-1-json-and-yaml-compatibility"><bdi class="secno">4.2.1 </bdi>JSON and YAML Compatibility</h4><a class="self-link" href="#json-and-yaml-compatibility" aria-label="Permalink for Section 4.2.1"></a></div>
+<p>In order to preserve the ability to round-trip between YAML and JSON formats, <cite><a class="bibref" data-link-type="biblio" href="#bib-yaml" title="YAML Ain’t Markup Language (YAML™) Version 1.2">YAML version 1.2</a></cite> is <em class="rfc2119">RECOMMENDED</em> along with the additional constraints listed in [<cite><a class="bibref" data-link-type="biblio" href="#bib-rfc9512" title="YAML Media Type">RFC9512</a></cite>] <a href="https://tools.ietf.org/html/rfc9512#name-yaml-and-json">Section 3.4</a>.</p>
+<p>The recommendation in previous versions of this specification to restrict YAML to its “JSON” <a href="https://yaml.org/spec/1.2/spec.html#id2803231">schema ruleset</a> allowed for the inclusion of certain values that (despite the name) cannot be represented in JSON.
+Overlay authors <em class="rfc2119">SHOULD NOT</em> rely on any such JSON-incompatible YAML values.</p>
+</section><section id="case-sensitivity"><div class="header-wrapper"><h4 id="x4-2-2-case-sensitivity"><bdi class="secno">4.2.2 </bdi>Case Sensitivity</h4><a class="self-link" href="#case-sensitivity" aria-label="Permalink for Section 4.2.2"></a></div>
+<p>As most field names and values in the Overlay Specification are case-sensitive, this document endeavors to call out any case-insensitive names and values.</p>
+</section><section id="rich-text-formatting"><div class="header-wrapper"><h4 id="x4-2-3-rich-text-formatting"><bdi class="secno">4.2.3 </bdi>Rich Text Formatting</h4><a class="self-link" href="#rich-text-formatting" aria-label="Permalink for Section 4.2.3"></a></div>
+<p>Throughout the specification <code>description</code> fields are noted as supporting [<cite><a class="bibref" data-link-type="biblio" href="#bib-commonmark" title="CommonMark Spec">CommonMark</a></cite>] markdown formatting.
+Where Overlay tooling renders rich text it <em class="rfc2119">MUST</em> support, at a minimum, markdown syntax as described by [<cite><a class="bibref" data-link-type="biblio" href="#bib-commonmark-0-27" title="CommonMark Spec, Version 0.27">CommonMark-0.27</a></cite>]. Tooling <em class="rfc2119">MAY</em> choose to ignore some CommonMark or extension features to address security concerns.</p>
+<p>While the framing of CommonMark 0.27 as a minimum requirement means that tooling <em class="rfc2119">MAY</em> choose to implement extensions on top of it, note that any such extensions are by definition implementation-defined and will not be interoperable.
+Overlay Description authors <em class="rfc2119">SHOULD</em> consider how text using such extensions will be rendered by tools that offer only the minimum support.</p>
+</section></section><section id="parsing-documents"><div class="header-wrapper"><h3 id="x4-3-parsing-documents"><bdi class="secno">4.3 </bdi>Parsing Documents</h3><a class="self-link" href="#parsing-documents" aria-label="Permalink for Section 4.3"></a></div>
+<p>Implementations <em class="rfc2119">MUST</em> check all possible target [<cite><a class="bibref" data-link-type="biblio" href="#bib-openapi" title="OpenAPI Specification">OpenAPI</a></cite>] Description documents provided to the implementation before treating an <code>extends</code> value as unresolvable.</p>
+<p>To ensure portability, when a target [<cite><a class="bibref" data-link-type="biblio" href="#bib-openapi" title="OpenAPI Specification">OpenAPI</a></cite>] Description defines <code>$self</code>, the Overlay’s <code>extends</code> value <em class="rfc2119">SHOULD</em> match the target’s <code>$self</code> URI.</p>
+</section><section id="relative-references-in-uris"><div class="header-wrapper"><h3 id="x4-4-relative-references-in-uris"><bdi class="secno">4.4 </bdi>Relative References in URIs</h3><a class="self-link" href="#relative-references-in-uris" aria-label="Permalink for Section 4.4"></a></div>
+<p>URIs used in an Overlay document, including <code>$self</code> and <code>extends</code>, are identifiers, and not necessarily locators (URLs).</p>
+<p>Unless specified otherwise, all fields that are URI references <em class="rfc2119">MAY</em> be relative references as defined by <a href="https://tools.ietf.org/html/rfc3986#section-4.2">RFC3986 Section 4.2</a>.</p>
+<section id="establishing-the-base-uri"><div class="header-wrapper"><h4 id="x4-4-1-establishing-the-base-uri"><bdi class="secno">4.4.1 </bdi>Establishing the Base URI</h4><a class="self-link" href="#establishing-the-base-uri" aria-label="Permalink for Section 4.4.1"></a></div>
+<p>Relative URI references are resolved using the appropriate base URI, which <em class="rfc2119">MUST</em> be determined in accordance with <a href="https://tools.ietf.org/html/rfc3986#section-5.1.1">RFC3986 Section 5.1.1 - 5.1.4</a>.</p>
+<p>The base URI for resolving relative references within an Overlay document is determined as follows:</p>
+<ul>
+<li>If the <a href="#overlay-self"><code>$self</code></a> field is present and is an absolute URI, the base URI is the <code>$self</code> URI (per <a href="https://tools.ietf.org/html/rfc3986#section-5.1.1">RFC3986 Section 5.1.1</a>: Base URI Embedded in Content).</li>
+<li>If the <a href="#overlay-self"><code>$self</code></a> field is present and is a relative URI-reference, it <em class="rfc2119">MUST</em> first be resolved against the next possible base URI source per <a href="https://tools.ietf.org/html/rfc3986#section-5.1.2">RFC3986 Section 5.1.2 - 5.1.4</a> before being used as the base URI for resolving other relative references.</li>
+<li>If the <a href="#overlay-self"><code>$self</code></a> field is not present, the base URI <em class="rfc2119">MUST</em> be determined from the next possible base URI source per <a href="https://tools.ietf.org/html/rfc3986#section-5.1.2">RFC3986 Section 5.1.2 - 5.1.4</a>.</li>
+</ul>
+<p>The most common base URI source in this case is the retrieval URI of the Overlay document (per <a href="https://tools.ietf.org/html/rfc3986#section-5.1.3">RFC3986 Section 5.1.3</a>), though other sources such as encapsulating entities (<a href="https://tools.ietf.org/html/rfc3986#section-5.1.2">RFC3986 Section 5.1.2</a>) or application-specific defaults (<a href="https://tools.ietf.org/html/rfc3986#section-5.1.4">RFC3986 Section 5.1.4</a>) <em class="rfc2119">MAY</em> apply.</p>
+</section><section id="resolving-uri-fragments"><div class="header-wrapper"><h4 id="x4-4-2-resolving-uri-fragments"><bdi class="secno">4.4.2 </bdi>Resolving URI Fragments</h4><a class="self-link" href="#resolving-uri-fragments" aria-label="Permalink for Section 4.4.2"></a></div>
+<p>For Overlay Object fields that identify whole documents (<code>$self</code> and <code>extends</code>), fragment identifiers <em class="rfc2119">MUST NOT</em> be used.</p>
+</section><section id="relative-uri-references-in-commonmark-fields"><div class="header-wrapper"><h4 id="x4-4-3-relative-uri-references-in-commonmark-fields"><bdi class="secno">4.4.3 </bdi>Relative URI References in CommonMark Fields</h4><a class="self-link" href="#relative-uri-references-in-commonmark-fields" aria-label="Permalink for Section 4.4.3"></a></div>
+<p>Relative references in CommonMark hyperlinks (such as those in <code>description</code> fields) are resolved in their rendered context, which might differ from the context of the Overlay document.</p>
+</section></section><section id="schema"><div class="header-wrapper"><h3 id="x4-5-schema"><bdi class="secno">4.5 </bdi>Schema</h3><a class="self-link" href="#schema" aria-label="Permalink for Section 4.5"></a></div>
+<p>In the following description, if a field is not explicitly <strong><em class="rfc2119">REQUIRED</em></strong> or described with a <em class="rfc2119">MUST</em> or <em class="rfc2119">SHALL</em>, it can be considered <em class="rfc2119">OPTIONAL</em>.</p>
+<section id="overlay-object"><div class="header-wrapper"><h4 id="x4-5-1-overlay-object"><bdi class="secno">4.5.1 </bdi>Overlay Object</h4><a class="self-link" href="#overlay-object" aria-label="Permalink for Section 4.5.1"></a></div>
+<p>This is the root object of the <a href="#overlay">Overlay</a>.</p>
+<section id="fixed-fields"><div class="header-wrapper"><h5 id="x4-5-1-1-fixed-fields"><bdi class="secno">4.5.1.1 </bdi>Fixed Fields</h5><a class="self-link" href="#fixed-fields" aria-label="Permalink for Section 4.5.1.1"></a></div>
+<table>
+<thead>
+<tr>
+<th>Field Name</th>
+<th style="text-align:center">Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span id="overlay-version"></span>overlay</td>
+<td style="text-align:center"><code>string</code></td>
+<td><strong><em class="rfc2119">REQUIRED</em></strong>. This string <em class="rfc2119">MUST</em> be the <a href="#versions">version number</a> of the Overlay Specification that the Overlay document uses. The <code>overlay</code> field <em class="rfc2119">SHOULD</em> be used by tooling to interpret the Overlay document.</td>
+</tr>
+<tr>
+<td><span id="overlay-self"></span>$self</td>
+<td style="text-align:center"><code>string</code></td>
+<td>A URI-reference for the Overlay document. This string <em class="rfc2119">MUST</em> be in the form of a URI-reference as defined by <a href="https://tools.ietf.org/html/rfc3986#section-4.1">RFC3986 Section 4.1</a>. When present, this field provides the self-assigned URI of this Overlay document, which also serves as its base URI in accordance with <a href="https://tools.ietf.org/html/rfc3986#section-5.1.1">RFC3986 Section 5.1.1</a> for resolving relative references within this document. The <code>$self</code> URI <em class="rfc2119">MUST NOT</em> contain a fragment identifier. Overlay documents <em class="rfc2119">MAY</em> include a <code>$self</code> field to ensure portable, unambiguous reference resolution.</td>
+</tr>
+<tr>
+<td><span id="overlay-info"></span>info</td>
+<td style="text-align:center"><a href="#info-object">Info Object</a></td>
+<td><strong><em class="rfc2119">REQUIRED</em></strong>. Provides metadata about the Overlay. The metadata <em class="rfc2119">MAY</em> be used by tooling as required.</td>
+</tr>
+<tr>
+<td><span id="overlay-extends"></span>extends</td>
+<td style="text-align:center"><code>string</code></td>
+<td>URI reference that identifies the target document (such as an [<cite><a class="bibref" data-link-type="biblio" href="#bib-openapi" title="OpenAPI Specification">OpenAPI</a></cite>] document) this overlay applies to.</td>
+</tr>
+<tr>
+<td><span id="overlay-actions"></span>actions</td>
+<td style="text-align:center">[<a href="#action-object">Action Object</a> | <a href="#reusable-action-reference-object">Reusable Action Reference Object</a>]</td>
+<td><strong><em class="rfc2119">REQUIRED</em></strong> An ordered list of actions to be applied to the target document. The array <em class="rfc2119">MUST</em> contain at least one value.</td>
+</tr>
+<tr>
+<td><span id="overlay-components"></span>components</td>
+<td style="text-align:center"><a href="#components-object">Components Object</a></td>
+<td>A set of components to reuse across the Overlay Document.</td>
+</tr>
+</tbody>
+</table>
+<p>This object <em class="rfc2119">MAY</em> be extended with <a href="#specification-extensions">Specification Extensions</a>.</p>
+<p>The list of actions <em class="rfc2119">MUST</em> be applied in sequential order to ensure a consistent outcome. Actions are applied to the result of the previous action. This enables objects to be deleted in one action and then re-created in a subsequent action, for example.</p>
+<p>The <code>extends</code> property can be used to indicate that the Overlay was designed to update a specific [<cite><a class="bibref" data-link-type="biblio" href="#bib-openapi" title="OpenAPI Specification">OpenAPI</a></cite>] description.
+Where no <code>extends</code> is provided it is the responsibility of tooling to apply the Overlay document to the appropriate OpenAPI description(s).</p>
+<p>In the following example, the Overlay identifies a target OpenAPI description using an absolute URI:</p>
+<pre class="nohighlight" tabindex="0"><code><span class="hljs-attr">overlay:</span> <span class="hljs-number">1.2</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">info:</span>
+  <span class="hljs-attr">title:</span> <span class="hljs-string">Overlay</span> <span class="hljs-string">for</span> <span class="hljs-string">the</span> <span class="hljs-string">Tic</span> <span class="hljs-string">Tac</span> <span class="hljs-string">Toe</span> <span class="hljs-string">API</span> <span class="hljs-string">document</span>
+  <span class="hljs-attr">version:</span> <span class="hljs-number">1.0</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">extends:</span> <span class="hljs-string">'https://api.example.com/openapi/tictactoe.yaml'</span>
+<span class="hljs-string">...</span>
+</code></pre>
+<p>In the following example, the Overlay document also includes <code>$self</code>, which establishes the document’s identity and base URI:</p>
+<pre class="nohighlight" tabindex="0"><code><span class="hljs-attr">overlay:</span> <span class="hljs-number">1.2</span><span class="hljs-number">.0</span>
+<span class="hljs-string">$self:</span> <span class="hljs-string">'https://example.com/overlays/tictactoe.overlay.yaml'</span>
+<span class="hljs-attr">info:</span>
+  <span class="hljs-attr">title:</span> <span class="hljs-string">Overlay</span> <span class="hljs-string">for</span> <span class="hljs-string">the</span> <span class="hljs-string">Tic</span> <span class="hljs-string">Tac</span> <span class="hljs-string">Toe</span> <span class="hljs-string">API</span> <span class="hljs-string">document</span>
+  <span class="hljs-attr">version:</span> <span class="hljs-number">1.0</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">extends:</span> <span class="hljs-string">'https://api.example.com/openapi/tictactoe.yaml'</span>
+<span class="hljs-string">...</span>
+</code></pre>
+<p>The <code>extends</code> property can also specify a relative URI reference.
+Relative <code>extends</code> values are resolved using the base URI rules in <a href="#relative-references-in-uris">Relative References in URIs</a>:</p>
+<pre class="nohighlight" tabindex="0"><code><span class="hljs-attr">overlay:</span> <span class="hljs-number">1.2</span><span class="hljs-number">.0</span>
+<span class="hljs-string">$self:</span> <span class="hljs-string">'https://example.com/overlays/tictactoe.overlay.yaml'</span>
+<span class="hljs-attr">info:</span>
+  <span class="hljs-attr">title:</span> <span class="hljs-string">Overlay</span> <span class="hljs-string">for</span> <span class="hljs-string">the</span> <span class="hljs-string">Tic</span> <span class="hljs-string">Tac</span> <span class="hljs-string">Toe</span> <span class="hljs-string">API</span> <span class="hljs-string">document</span>
+  <span class="hljs-attr">version:</span> <span class="hljs-number">1.0</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">extends:</span> <span class="hljs-string">'../openapi/tictactoe.yaml'</span>
+</code></pre>
+<p>With the above Overlay document, <code>extends</code> resolves to <code>https://example.com/openapi/tictactoe.yaml</code>.</p>
+</section></section><section id="info-object"><div class="header-wrapper"><h4 id="x4-5-2-info-object"><bdi class="secno">4.5.2 </bdi>Info Object</h4><a class="self-link" href="#info-object" aria-label="Permalink for Section 4.5.2"></a></div>
+<p>The object provides metadata about the Overlay.
+The metadata <em class="rfc2119">MAY</em> be used by the clients if needed.</p>
+<section id="fixed-fields-0"><div class="header-wrapper"><h5 id="x4-5-2-1-fixed-fields"><bdi class="secno">4.5.2.1 </bdi>Fixed Fields</h5><a class="self-link" href="#fixed-fields-0" aria-label="Permalink for Section 4.5.2.1"></a></div>
+<table>
+<thead>
+<tr>
+<th>Field Name</th>
+<th style="text-align:center">Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span id="info-title"></span>title</td>
+<td style="text-align:center"><code>string</code></td>
+<td><strong><em class="rfc2119">REQUIRED</em></strong>. A human readable description of the purpose of the overlay.</td>
+</tr>
+<tr>
+<td><span id="info-version"></span>version</td>
+<td style="text-align:center"><code>string</code></td>
+<td><strong><em class="rfc2119">REQUIRED</em></strong>. A version identifier for indicating changes to the Overlay document.</td>
+</tr>
+<tr>
+<td><span id="info-description"></span>description</td>
+<td style="text-align:center"><code>string</code></td>
+<td>A description of the Overlay Document. [<cite><a class="bibref" data-link-type="biblio" href="#bib-commonmark" title="CommonMark Spec">CommonMark</a></cite>] syntax <em class="rfc2119">MAY</em> be used for rich text representation.</td>
+</tr>
+</tbody>
+</table>
+<p>This object <em class="rfc2119">MAY</em> be extended with <a href="#specification-extensions">Specification Extensions</a>.</p>
+</section></section><section id="components-object"><div class="header-wrapper"><h4 id="x4-5-3-components-object"><bdi class="secno">4.5.3 </bdi>Components Object</h4><a class="self-link" href="#components-object" aria-label="Permalink for Section 4.5.3"></a></div>
+<p>The object provides a set of components to be reused across the Overlay document.</p>
+<section id="fixed-fields-1"><div class="header-wrapper"><h5 id="x4-5-3-1-fixed-fields"><bdi class="secno">4.5.3.1 </bdi>Fixed Fields</h5><a class="self-link" href="#fixed-fields-1" aria-label="Permalink for Section 4.5.3.1"></a></div>
+<table>
+<thead>
+<tr>
+<th>Field Name</th>
+<th style="text-align:center">Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span id="component-actions"></span>actions</td>
+<td style="text-align:center">Map(<code>string</code>, <a href="#reusable-action-object">Reusable Action Object</a>)</td>
+<td>A key-value set of reusable actions to reference in the actions through a <a href="#reusable-action-reference-object">Reusable Action Reference Object</a>.</td>
+</tr>
+</tbody>
+</table>
+<p>When a key under <code>components.actions</code> is referenced by a Reusable Action Reference Object, that key is part of a JSON Pointer token and <em class="rfc2119">MUST</em> be encoded according to <a href="https://tools.ietf.org/html/rfc6901#section-3">[RFC6901], Section 3</a> (for example, <code>~</code> as <code>~0</code> and <code>/</code> as <code>~1</code>).</p>
+<p>This object <em class="rfc2119">MAY</em> be extended with <a href="#specification-extensions">Specification Extensions</a>.</p>
+</section></section><section id="action-object"><div class="header-wrapper"><h4 id="x4-5-4-action-object"><bdi class="secno">4.5.4 </bdi>Action Object</h4><a class="self-link" href="#action-object" aria-label="Permalink for Section 4.5.4"></a></div>
+<p>This object represents one or more changes to be applied to the target document at the locations defined by the target JSONPath expression.</p>
+<section id="fixed-fields-2"><div class="header-wrapper"><h5 id="x4-5-4-1-fixed-fields"><bdi class="secno">4.5.4.1 </bdi>Fixed Fields</h5><a class="self-link" href="#fixed-fields-2" aria-label="Permalink for Section 4.5.4.1"></a></div>
+<table>
+<thead>
+<tr>
+<th>Field Name</th>
+<th style="text-align:center">Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span id="action-target"></span>target</td>
+<td style="text-align:center"><code>string</code></td>
+<td><strong><em class="rfc2119">REQUIRED</em></strong> A RFC9535 JSONPath query expression selecting nodes in the target document.</td>
+</tr>
+<tr>
+<td><span id="action-description"></span>description</td>
+<td style="text-align:center"><code>string</code></td>
+<td>A description of the action. [<cite><a class="bibref" data-link-type="biblio" href="#bib-commonmark" title="CommonMark Spec">CommonMark</a></cite>] syntax <em class="rfc2119">MAY</em> be used for rich text representation.</td>
+</tr>
+<tr>
+<td><span id="action-update"></span>update</td>
+<td style="text-align:center">Any</td>
+<td>If the <code>target</code> selects object nodes, the value of this field <em class="rfc2119">MUST</em> be an object with the properties and values to merge with each selected object. If the <code>target</code> selects array nodes, the value of this field <em class="rfc2119">MUST</em> be an array to concatenate with each selected array, or an object or primitive value to append to each selected array. If the <code>target</code> selects primitive nodes, the value of this field <em class="rfc2119">MUST</em> be a primitive value to replace each selected node. This field has no impact if the <code>remove</code> field of this action object is <code>true</code> or if the <code>copy</code> field contains a value.</td>
+</tr>
+<tr>
+<td><span id="action-copy"></span>copy</td>
+<td style="text-align:center"><code>string</code></td>
+<td>A JSONPath expression selecting a single node to copy into the <code>target</code> nodes. If the <code>target</code> selects object nodes, the value of this field <em class="rfc2119">MUST</em> be an object with the properties and values to merge with each selected object. If the <code>target</code> selects array nodes, the value of this field <em class="rfc2119">MUST</em> be an array to concatenate with each selected array, or an object or primitive value to append to each selected array. If the <code>target</code> selects primitive nodes, the value of this field <em class="rfc2119">MUST</em> be a primitive value to replace each selected node. This field has no impact if the <code>remove</code> field of this action object is <code>true</code> or if the <code>update</code> field contains a value.</td>
+</tr>
+<tr>
+<td><span id="action-remove"></span>remove</td>
+<td style="text-align:center"><code>boolean</code></td>
+<td>A boolean value that indicates that each of the target nodes <em class="rfc2119">MUST</em> be removed from the the map or array it is contained in. The default value is <code>false</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>If the <code>target</code> JSONPath expression selects zero nodes, the action succeeds without changing the target document.
+If the <code>target</code> JSONPath expression selects two or more nodes for an <code>update</code> or <code>copy</code> action, the selected nodes <em class="rfc2119">MUST</em> be either all objects or all arrays or all primitives.</p>
+<p>The properties of the <code>update</code> or <code>copy</code> object <em class="rfc2119">MUST</em> be compatible with the target object referenced by the JSONPath key. When the Overlay document is applied, the <code>update</code> or <code>copy</code> object is merged with the target object by recursively applying these steps:</p>
+<ul>
+<li>A property that only exists in the target object is left unchanged.</li>
+<li>A property that only exists in the <code>update</code> or <code>copy</code> object is inserted into the target object.</li>
+<li>If a property exists in both <code>update</code> or <code>copy</code> and target object:
+<ul>
+<li>A primitive value of the <code>update</code> or <code>copy</code> property replaces a primitive value of the target property.</li>
+<li>An array value of the <code>update</code> or <code>copy</code> property is concatenated with an array value of the target property.</li>
+<li>An object value of the <code>update</code> or <code>copy</code> property is recursively merged with an object value of the target property.</li>
+<li>Other property value combinations are incompatible and result in an error.</li>
+</ul>
+</li>
+</ul>
+<p>This object <em class="rfc2119">MAY</em> be extended with <a href="#specification-extensions">Specification Extensions</a>.</p>
+</section></section><section id="reusable-action-object"><div class="header-wrapper"><h4 id="x4-5-5-reusable-action-object"><bdi class="secno">4.5.5 </bdi>Reusable Action Object</h4><a class="self-link" href="#reusable-action-object" aria-label="Permalink for Section 4.5.5"></a></div>
+<p>This object defines a reusable action in <a href="#component-actions"><code>components.actions</code></a>.
+It can be referenced from <a href="#overlay-actions"><code>actions</code></a> by a <a href="#reusable-action-reference-object">Reusable Action Reference Object</a>.</p>
+<section id="fixed-fields-3"><div class="header-wrapper"><h5 id="x4-5-5-1-fixed-fields"><bdi class="secno">4.5.5.1 </bdi>Fixed fields</h5><a class="self-link" href="#fixed-fields-3" aria-label="Permalink for Section 4.5.5.1"></a></div>
+<table>
+<thead>
+<tr>
+<th>Field Name</th>
+<th style="text-align:center">Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span id="reusable-action-description"></span>description</td>
+<td style="text-align:center"><code>string</code></td>
+<td>A description of the reusable action. This description is independent of the <code>description</code> field on the contained <a href="#action-object">Action Object</a> and is intended to document the reusable action itself (for example, its purpose or usage). [<cite><a class="bibref" data-link-type="biblio" href="#bib-commonmark" title="CommonMark Spec">CommonMark</a></cite>] syntax <em class="rfc2119">MAY</em> be used for rich text representation.</td>
+</tr>
+<tr>
+<td><span id="reusable-action-fields"></span>fields</td>
+<td style="text-align:center"><a href="#action-object">Action Object</a></td>
+<td>An <a href="#action-object">Action Object</a> where no field is required, except that the <code>target</code> field <em class="rfc2119">MUST NOT</em> be provided. The <code>target</code> <em class="rfc2119">MUST</em> be supplied by the <a href="#reusable-action-reference-object">Reusable Action Reference Object</a>.</td>
+</tr>
+</tbody>
+</table>
+<p>This object <em class="rfc2119">MAY</em> be extended with <a href="#specification-extensions">Specification Extensions</a>.</p>
+<p>A reusable action is similar to an action but differs in important ways:</p>
+<ol>
+<li>Action fields are nested inside the <code>fields</code> property, not defined as peer properties. The <code>fields</code> object may omit any action field, and <em class="rfc2119">MUST NOT</em> include the <code>target</code> field; the <code>target</code> <em class="rfc2119">MUST</em> be supplied by the <a href="#reusable-action-reference-object">Reusable Action Reference Object</a>.</li>
+<li>A Reusable Action Object has to be referenced by a Reusable Action Reference Object to have any effect on the OpenAPI description.</li>
+</ol>
+</section></section><section id="reusable-action-reference-object"><div class="header-wrapper"><h4 id="x4-5-6-reusable-action-reference-object"><bdi class="secno">4.5.6 </bdi>Reusable Action Reference Object</h4><a class="self-link" href="#reusable-action-reference-object" aria-label="Permalink for Section 4.5.6"></a></div>
+<p>A Reusable Action Reference Object applies a reusable action defined in <code>components.actions</code> to a specific target in the source document.
+It references the reusable action by <code>$ref</code> and <em class="rfc2119">MAY</em> provide action fields that override values from the referenced reusable action for that use.</p>
+<section id="fixed-fields-4"><div class="header-wrapper"><h5 id="x4-5-6-1-fixed-fields"><bdi class="secno">4.5.6.1 </bdi>Fixed fields</h5><a class="self-link" href="#fixed-fields-4" aria-label="Permalink for Section 4.5.6.1"></a></div>
+<table>
+<thead>
+<tr>
+<th>Field Name</th>
+<th style="text-align:center">Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span id="reusable-action-reference-ref"></span>$ref</td>
+<td style="text-align:center"><code>string</code></td>
+<td><strong><em class="rfc2119">REQUIRED</em></strong> A <a href="https://tools.ietf.org/html/rfc3986#section-4.4">same-document</a> (or fragment-only) relative URI reference, per RFC3986 §4.4, where the fragment syntax is JSON Pointer with the pointer prefix restricted to <code>/components/actions/</code>. Component action keys in this pointer <em class="rfc2119">MUST</em> be encoded according to <a href="https://tools.ietf.org/html/rfc6901#section-3">[RFC6901], Section 3</a>.</td>
+</tr>
+<tr>
+<td><span id="reusable-action-reference-target"></span>target</td>
+<td style="text-align:center"><code>string</code></td>
+<td><strong><em class="rfc2119">REQUIRED</em></strong> A JSONPath query expression, as described in [<cite><a class="bibref" data-link-type="biblio" href="#bib-rfc9535" title="JSONPath: Query Expressions for JSON">RFC9535</a></cite>], referencing the target objects in the source document.</td>
+</tr>
+<tr>
+<td><span id="action-description"></span>description</td>
+<td style="text-align:center"><code>string</code></td>
+<td>A description of the action. [<cite><a class="bibref" data-link-type="biblio" href="#bib-commonmark" title="CommonMark Spec">CommonMark</a></cite>] syntax <em class="rfc2119">MAY</em> be used for rich text representation.</td>
+</tr>
+</tbody>
+</table>
+<p>This object <em class="rfc2119">MAY</em> be extended with <a href="#specification-extensions">Specification Extensions</a>.</p>
+<p>In case a description is defined in <code>fields</code> of the referenced <a href="#reusable-action-object">Reusable Action Object</a> and in the <a href="#reusable-action-reference-object">Reusable Action Reference Object</a>, the description from the Reusable Action Reference Object <em class="rfc2119">MUST</em> be used.</p>
+</section></section></section><section id="examples"><div class="header-wrapper"><h3 id="x4-6-examples"><bdi class="secno">4.6 </bdi>Examples</h3><a class="self-link" href="#examples" aria-label="Permalink for Section 4.6"></a></div>
+<section id="structured-overlay-example"><div class="header-wrapper"><h4 id="x4-6-1-structured-overlay-example"><bdi class="secno">4.6.1 </bdi>Structured Overlay Example</h4><a class="self-link" href="#structured-overlay-example" aria-label="Permalink for Section 4.6.1"></a></div>
+<p>When updating properties throughout the target document it may be more efficient to create a single <code>Action Object</code> that mirrors the structure of the target document. e.g.</p>
+<pre class="nohighlight" tabindex="0"><code><span class="hljs-attr">overlay:</span> <span class="hljs-number">1.2</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">info:</span>
+  <span class="hljs-attr">title:</span> <span class="hljs-string">Structured</span> <span class="hljs-string">Overlay</span>
+  <span class="hljs-attr">version:</span> <span class="hljs-number">1.0</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">actions:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">target:</span> <span class="hljs-string">'$'</span> <span class="hljs-comment"># Root of document</span>
+    <span class="hljs-attr">update:</span>
+      <span class="hljs-attr">info:</span>
+        <span class="hljs-attr">x-overlay-applied:</span> <span class="hljs-string">structured-overlay</span>
+      <span class="hljs-attr">paths:</span>
+        <span class="hljs-string">'/'</span><span class="hljs-string">:</span>
+          <span class="hljs-attr">summary:</span> <span class="hljs-string">'The root resource'</span>
+          <span class="hljs-attr">get:</span>
+            <span class="hljs-attr">summary:</span> <span class="hljs-string">'Retrieve the root resource'</span>
+            <span class="hljs-attr">x-rate-limit:</span> <span class="hljs-number">100</span>
+        <span class="hljs-string">'/pets'</span><span class="hljs-string">:</span>
+          <span class="hljs-attr">get:</span>
+            <span class="hljs-attr">summary:</span> <span class="hljs-string">'Retrieve a list of pets'</span>
+            <span class="hljs-attr">x-rate-limit:</span> <span class="hljs-number">100</span>
+      <span class="hljs-attr">components:</span>
+      <span class="hljs-attr">tags:</span>
+</code></pre>
+</section><section id="targeted-overlay-example"><div class="header-wrapper"><h4 id="x4-6-2-targeted-overlay-example"><bdi class="secno">4.6.2 </bdi>Targeted Overlay Example</h4><a class="self-link" href="#targeted-overlay-example" aria-label="Permalink for Section 4.6.2"></a></div>
+<p>Alternatively, where only a small number of updates need to be applied to a large document, each <a href="#action-object">Action Object</a> <em class="rfc2119">MAY</em> be more targeted.</p>
+<pre class="nohighlight" tabindex="0"><code><span class="hljs-attr">overlay:</span> <span class="hljs-number">1.1</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">info:</span>
+  <span class="hljs-attr">title:</span> <span class="hljs-string">Targeted</span> <span class="hljs-string">Overlay</span>
+  <span class="hljs-attr">version:</span> <span class="hljs-number">1.0</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">actions:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">target:</span> <span class="hljs-string">$.paths['/foo'].get.description</span>
+    <span class="hljs-attr">update:</span> <span class="hljs-string">This</span> <span class="hljs-string">is</span> <span class="hljs-string">the</span> <span class="hljs-string">new</span> <span class="hljs-string">description</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">target:</span> <span class="hljs-string">$.paths['/bar'].get.description</span>
+    <span class="hljs-attr">update:</span> <span class="hljs-string">This</span> <span class="hljs-string">is</span> <span class="hljs-string">the</span> <span class="hljs-string">updated</span> <span class="hljs-string">description</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">target:</span> <span class="hljs-string">$.paths['/bar']</span>
+    <span class="hljs-attr">update:</span>
+      <span class="hljs-attr">post:</span>
+        <span class="hljs-attr">description:</span> <span class="hljs-string">This</span> <span class="hljs-string">is</span> <span class="hljs-string">an</span> <span class="hljs-string">updated</span> <span class="hljs-string">description</span> <span class="hljs-string">of</span> <span class="hljs-string">a</span> <span class="hljs-string">child</span> <span class="hljs-string">object</span>
+        <span class="hljs-attr">x-safe:</span> <span class="hljs-literal">false</span>
+</code></pre>
+</section><section id="wildcard-overlay-example"><div class="header-wrapper"><h4 id="x4-6-3-wildcard-overlay-example"><bdi class="secno">4.6.3 </bdi>Wildcard Overlay Example</h4><a class="self-link" href="#wildcard-overlay-example" aria-label="Permalink for Section 4.6.3"></a></div>
+<p>One significant advantage of using the JSONPath syntax is that it allows referencing multiple nodes in the target document. This would allow a single update object to be applied to multiple target objects using wildcards and other multi-value selectors.</p>
+<pre class="nohighlight" tabindex="0"><code><span class="hljs-attr">overlay:</span> <span class="hljs-number">1.2</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">info:</span>
+  <span class="hljs-attr">title:</span> <span class="hljs-string">Update</span> <span class="hljs-string">many</span> <span class="hljs-string">objects</span> <span class="hljs-string">at</span> <span class="hljs-string">once</span>
+  <span class="hljs-attr">version:</span> <span class="hljs-number">1.0</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">actions:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">target:</span> <span class="hljs-string">$.paths.*.get</span>
+    <span class="hljs-attr">update:</span>
+      <span class="hljs-attr">x-safe:</span> <span class="hljs-literal">true</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">target:</span> <span class="hljs-string">$.paths.*.get.parameters[?@.name=='filter'</span> <span class="hljs-string">&amp;&amp;</span> <span class="hljs-string">@.in=='query']</span>
+    <span class="hljs-attr">update:</span>
+      <span class="hljs-attr">schema:</span>
+        <span class="hljs-string">$ref:</span> <span class="hljs-string">'#/components/schemas/filterSchema'</span>
+</code></pre>
+</section><section id="array-modification-examples"><div class="header-wrapper"><h4 id="x4-6-4-array-modification-examples"><bdi class="secno">4.6.4 </bdi>Array Modification Examples</h4><a class="self-link" href="#array-modification-examples" aria-label="Permalink for Section 4.6.4"></a></div>
+<p>Array elements can be added using the <code>update</code> action.</p>
+<pre class="nohighlight" tabindex="0"><code><span class="hljs-attr">overlay:</span> <span class="hljs-number">1.2</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">info:</span>
+  <span class="hljs-attr">title:</span> <span class="hljs-string">Add</span> <span class="hljs-string">an</span> <span class="hljs-string">array</span> <span class="hljs-string">element</span>
+  <span class="hljs-attr">version:</span> <span class="hljs-number">1.0</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">actions:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">target:</span> <span class="hljs-string">$.paths.*.get.parameters</span>
+    <span class="hljs-attr">update:</span>
+      <span class="hljs-attr">name:</span> <span class="hljs-string">newParam</span>
+      <span class="hljs-attr">in:</span> <span class="hljs-string">query</span>
+</code></pre>
+<p>Array elements can be deleted using the <code>remove</code> action. Use of array indexes to remove array items should be avoided where possible as indexes will change when items are removed.</p>
+<pre class="nohighlight" tabindex="0"><code><span class="hljs-attr">overlay:</span> <span class="hljs-number">1.2</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">info:</span>
+  <span class="hljs-attr">title:</span> <span class="hljs-string">Remove</span> <span class="hljs-string">an</span> <span class="hljs-string">array</span> <span class="hljs-string">element</span>
+  <span class="hljs-attr">version:</span> <span class="hljs-number">1.0</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">actions:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">target:</span> <span class="hljs-string">$.paths.*.get.parameters[?@.name</span> <span class="hljs-string">==</span> <span class="hljs-string">'dummy'</span><span class="hljs-string">]</span>
+    <span class="hljs-attr">remove:</span> <span class="hljs-literal">true</span>
+</code></pre>
+<p>This also works for primitive target nodes:</p>
+<pre class="nohighlight" tabindex="0"><code><span class="hljs-attr">overlay:</span> <span class="hljs-number">1.1</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">info:</span>
+  <span class="hljs-attr">title:</span> <span class="hljs-string">Remove</span> <span class="hljs-string">a</span> <span class="hljs-string">primitive</span> <span class="hljs-string">array</span> <span class="hljs-string">element</span>
+  <span class="hljs-attr">version:</span> <span class="hljs-number">1.0</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">actions:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">target:</span> <span class="hljs-string">$.paths.*.get.tags[?@</span> <span class="hljs-string">==</span> <span class="hljs-string">'dummy'</span><span class="hljs-string">]</span>
+    <span class="hljs-attr">remove:</span> <span class="hljs-literal">true</span>
+</code></pre>
+</section><section id="traits-example"><div class="header-wrapper"><h4 id="x4-6-5-traits-example"><bdi class="secno">4.6.5 </bdi>Traits Example</h4><a class="self-link" href="#traits-example" aria-label="Permalink for Section 4.6.5"></a></div>
+<p>By annotating a target document (such as an [<cite><a class="bibref" data-link-type="biblio" href="#bib-openapi" title="OpenAPI Specification">OpenAPI</a></cite>] document) using <a href="#specification-extensions">Specification Extensions</a> such as <code>x-oai-traits</code>, the author of the target document <em class="rfc2119">MAY</em> identify where overlay updates should be applied.</p>
+<pre class="nohighlight" tabindex="0"><code><span class="hljs-attr">openapi:</span> <span class="hljs-number">3.2</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">info:</span>
+  <span class="hljs-attr">title:</span> <span class="hljs-string">API</span> <span class="hljs-string">with</span> <span class="hljs-string">a</span> <span class="hljs-string">paged</span> <span class="hljs-string">collection</span>
+  <span class="hljs-attr">version:</span> <span class="hljs-number">1.0</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">paths:</span>
+  <span class="hljs-string">/items:</span>
+    <span class="hljs-attr">get:</span>
+      <span class="hljs-attr">x-oai-traits:</span> [<span class="hljs-string">'paged'</span>]
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">200:</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">OK</span>
+  <span class="hljs-string">/items/{id}/subitems:</span>
+    <span class="hljs-attr">get:</span>
+      <span class="hljs-attr">x-oai-traits:</span> [<span class="hljs-string">'paged'</span>]
+      <span class="hljs-attr">parameters:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">id</span>
+          <span class="hljs-attr">in:</span> <span class="hljs-string">path</span>
+          <span class="hljs-attr">required:</span> <span class="hljs-literal">true</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">200:</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">OK</span>
+  <span class="hljs-string">/other:</span>
+    <span class="hljs-attr">get:</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">200:</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">OK</span>
+</code></pre>
+<p>With the above OpenAPI document, the following Overlay document will apply the necessary updates to describe how paging is implemented, where that trait has been applied.</p>
+<pre class="nohighlight" tabindex="0"><code><span class="hljs-attr">overlay:</span> <span class="hljs-number">1.2</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">info:</span>
+  <span class="hljs-attr">title:</span> <span class="hljs-string">Apply</span> <span class="hljs-string">Traits</span>
+  <span class="hljs-attr">version:</span> <span class="hljs-number">1.0</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">actions:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">target:</span> <span class="hljs-string">$.paths[?(@.get['x-oai-traits'][?(@</span> <span class="hljs-string">==</span> <span class="hljs-string">'paged'</span><span class="hljs-string">)])].get</span>
+    <span class="hljs-attr">update:</span>
+      <span class="hljs-attr">parameters:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">top</span>
+          <span class="hljs-attr">in:</span> <span class="hljs-string">query</span>
+          <span class="hljs-comment"># ...</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">skip</span>
+          <span class="hljs-attr">in:</span> <span class="hljs-string">query</span>
+          <span class="hljs-comment"># ...</span>
+</code></pre>
+<p>resulting in</p>
+<pre class="nohighlight" tabindex="0"><code><span class="hljs-attr">openapi:</span> <span class="hljs-number">3.2</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">info:</span>
+  <span class="hljs-attr">title:</span> <span class="hljs-string">API</span> <span class="hljs-string">with</span> <span class="hljs-string">a</span> <span class="hljs-string">paged</span> <span class="hljs-string">collection</span>
+  <span class="hljs-attr">version:</span> <span class="hljs-number">1.0</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">paths:</span>
+  <span class="hljs-string">/items:</span>
+    <span class="hljs-attr">get:</span>
+      <span class="hljs-attr">x-oai-traits:</span> [<span class="hljs-string">"paged"</span>]
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">200:</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">OK</span>
+      <span class="hljs-attr">parameters:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">top</span>
+          <span class="hljs-attr">in:</span> <span class="hljs-string">query</span>
+          <span class="hljs-comment"># ...</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">skip</span>
+          <span class="hljs-attr">in:</span> <span class="hljs-string">query</span>
+          <span class="hljs-comment"># ...</span>
+  <span class="hljs-string">/items/{id}/subitems:</span>
+    <span class="hljs-attr">get:</span>
+      <span class="hljs-attr">x-oai-traits:</span> [<span class="hljs-string">"paged"</span>]
+      <span class="hljs-attr">parameters:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">id</span>
+          <span class="hljs-attr">in:</span> <span class="hljs-string">path</span>
+          <span class="hljs-attr">required:</span> <span class="hljs-literal">true</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">top</span>
+          <span class="hljs-attr">in:</span> <span class="hljs-string">query</span>
+          <span class="hljs-comment"># ...</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">skip</span>
+          <span class="hljs-attr">in:</span> <span class="hljs-string">query</span>
+          <span class="hljs-comment"># ...</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">200:</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">OK</span>
+  <span class="hljs-string">/other:</span>
+    <span class="hljs-attr">get:</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">200:</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">OK</span>
+</code></pre>
+<p>This approach allows inversion of control as to where the Overlay updates apply to the target document itself.</p>
+</section><section id="copy-example"><div class="header-wrapper"><h4 id="x4-6-6-copy-example"><bdi class="secno">4.6.6 </bdi>Copy Example</h4><a class="self-link" href="#copy-example" aria-label="Permalink for Section 4.6.6"></a></div>
+<p>Copy actions behave similarly to <code>update</code> actions but source the new values to merge with the target from the document being transformed instead of providing them in the Overlay document. Copy actions <em class="rfc2119">MAY</em> be used in sequence with <code>update</code> or <code>remove</code> actions to perform more advanced transformations like moving or renaming nodes.</p>
+<section id="simple-copy"><div class="header-wrapper"><h5 id="x4-6-6-1-simple-copy"><bdi class="secno">4.6.6.1 </bdi>Simple Copy</h5><a class="self-link" href="#simple-copy" aria-label="Permalink for Section 4.6.6.1"></a></div>
+<p>This example shows how to copy all operations from the <code>items</code> path item to the <code>some-items</code> path item.</p>
+<section id="source-description"><div class="header-wrapper"><h6 id="x4-6-6-1-1-source-description"><bdi class="secno">4.6.6.1.1 </bdi>Source Description</h6><a class="self-link" href="#source-description" aria-label="Permalink for Section 4.6.6.1.1"></a></div>
+<pre class="nohighlight" tabindex="0"><code><span class="hljs-attr">openapi:</span> <span class="hljs-number">3.2</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">info:</span>
+  <span class="hljs-attr">title:</span> <span class="hljs-string">Example</span> <span class="hljs-string">API</span>
+  <span class="hljs-attr">version:</span> <span class="hljs-number">1.0</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">paths:</span>
+  <span class="hljs-string">/items:</span>
+    <span class="hljs-attr">get:</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">200:</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">OK</span>
+  <span class="hljs-string">/some-items:</span>
+    <span class="hljs-attr">delete:</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">200:</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">OK</span>
+</code></pre>
+</section><section id="overlay-0"><div class="header-wrapper"><h6 id="x4-6-6-1-2-overlay"><bdi class="secno">4.6.6.1.2 </bdi>Overlay</h6><a class="self-link" href="#overlay-0" aria-label="Permalink for Section 4.6.6.1.2"></a></div>
+<pre class="nohighlight" tabindex="0"><code><span class="hljs-attr">overlay:</span> <span class="hljs-number">1.1</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">info:</span>
+  <span class="hljs-attr">title:</span> <span class="hljs-string">Copy</span> <span class="hljs-string">contents</span> <span class="hljs-string">of</span> <span class="hljs-string">an</span> <span class="hljs-string">existing</span> <span class="hljs-string">path</span> <span class="hljs-string">to</span> <span class="hljs-string">a</span> <span class="hljs-string">new</span> <span class="hljs-string">location</span>
+  <span class="hljs-attr">version:</span> <span class="hljs-number">1.0</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">actions:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">target:</span> <span class="hljs-string">'$.paths["/some-items"]'</span>
+    <span class="hljs-attr">copy:</span> <span class="hljs-string">'$.paths["/items"]'</span>
+    <span class="hljs-attr">description:</span> <span class="hljs-string">'copies recursively all elements from the "items" path item to the new "some-items" path item without ensuring the node exists before the copy'</span>
+</code></pre>
+</section><section id="result-description"><div class="header-wrapper"><h6 id="x4-6-6-1-3-result-description"><bdi class="secno">4.6.6.1.3 </bdi>Result Description</h6><a class="self-link" href="#result-description" aria-label="Permalink for Section 4.6.6.1.3"></a></div>
+<pre class="nohighlight" tabindex="0"><code><span class="hljs-attr">openapi:</span> <span class="hljs-number">3.2</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">info:</span>
+  <span class="hljs-attr">title:</span> <span class="hljs-string">Example</span> <span class="hljs-string">API</span>
+  <span class="hljs-attr">version:</span> <span class="hljs-number">1.0</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">paths:</span>
+  <span class="hljs-string">/items:</span>
+    <span class="hljs-attr">get:</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">200:</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">OK</span>
+  <span class="hljs-string">/some-items:</span>
+    <span class="hljs-attr">get:</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">200:</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">OK</span>
+    <span class="hljs-attr">delete:</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">200:</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">OK</span>
+</code></pre>
+</section></section><section id="ensure-the-target-exists-and-copy"><div class="header-wrapper"><h5 id="x4-6-6-2-ensure-the-target-exists-and-copy"><bdi class="secno">4.6.6.2 </bdi>Ensure the Target Exists and Copy</h5><a class="self-link" href="#ensure-the-target-exists-and-copy" aria-label="Permalink for Section 4.6.6.2"></a></div>
+<p>This example shows how to copy all operations from the <code>items</code> path item to the <code>other-items</code> path item after first ensuring the target exists with an update action.</p>
+<section id="source-description-0"><div class="header-wrapper"><h6 id="x4-6-6-2-1-source-description"><bdi class="secno">4.6.6.2.1 </bdi>Source Description</h6><a class="self-link" href="#source-description-0" aria-label="Permalink for Section 4.6.6.2.1"></a></div>
+<pre class="nohighlight" tabindex="0"><code><span class="hljs-attr">openapi:</span> <span class="hljs-number">3.2</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">info:</span>
+  <span class="hljs-attr">title:</span> <span class="hljs-string">Example</span> <span class="hljs-string">API</span>
+  <span class="hljs-attr">version:</span> <span class="hljs-number">1.0</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">paths:</span>
+  <span class="hljs-string">/items:</span>
+    <span class="hljs-attr">get:</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">200:</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">OK</span>
+  <span class="hljs-string">/some-items:</span>
+    <span class="hljs-attr">delete:</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">200:</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">OK</span>
+</code></pre>
+</section><section id="overlay-1"><div class="header-wrapper"><h6 id="x4-6-6-2-2-overlay"><bdi class="secno">4.6.6.2.2 </bdi>Overlay</h6><a class="self-link" href="#overlay-1" aria-label="Permalink for Section 4.6.6.2.2"></a></div>
+<pre class="nohighlight" tabindex="0"><code><span class="hljs-attr">overlay:</span> <span class="hljs-number">1.1</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">info:</span>
+  <span class="hljs-attr">title:</span> <span class="hljs-string">Create</span> <span class="hljs-string">a</span> <span class="hljs-string">path</span> <span class="hljs-string">and</span> <span class="hljs-string">copy</span> <span class="hljs-string">the</span> <span class="hljs-string">contents</span> <span class="hljs-string">of</span> <span class="hljs-string">an</span> <span class="hljs-string">existing</span> <span class="hljs-string">path</span> <span class="hljs-string">to</span> <span class="hljs-string">the</span> <span class="hljs-string">new</span> <span class="hljs-string">path</span>
+  <span class="hljs-attr">version:</span> <span class="hljs-number">1.0</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">actions:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">target:</span> <span class="hljs-string">'$.paths'</span>
+    <span class="hljs-attr">update:</span> { <span class="hljs-string">"/other-items"</span><span class="hljs-string">:</span> {} }
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">target:</span> <span class="hljs-string">'$.paths["/other-items"]'</span>
+    <span class="hljs-attr">copy:</span> <span class="hljs-string">'$.paths["/items"]'</span>
+    <span class="hljs-attr">description:</span> <span class="hljs-string">'copies recursively all elements from the "items" path item to the new "other-items" path item while ensuring the node exists before the copy'</span>
+</code></pre>
+</section><section id="result-description-0"><div class="header-wrapper"><h6 id="x4-6-6-2-3-result-description"><bdi class="secno">4.6.6.2.3 </bdi>Result Description</h6><a class="self-link" href="#result-description-0" aria-label="Permalink for Section 4.6.6.2.3"></a></div>
+<pre class="nohighlight" tabindex="0"><code><span class="hljs-attr">openapi:</span> <span class="hljs-number">3.2</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">info:</span>
+  <span class="hljs-attr">title:</span> <span class="hljs-string">Example</span> <span class="hljs-string">API</span>
+  <span class="hljs-attr">version:</span> <span class="hljs-number">1.0</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">paths:</span>
+  <span class="hljs-string">/items:</span>
+    <span class="hljs-attr">get:</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">200:</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">OK</span>
+  <span class="hljs-string">/other-items:</span>
+    <span class="hljs-attr">get:</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">200:</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">OK</span>
+  <span class="hljs-string">/some-items:</span>
+    <span class="hljs-attr">delete:</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">200:</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">OK</span>
+</code></pre>
+</section></section><section id="move-example"><div class="header-wrapper"><h5 id="x4-6-6-3-move-example"><bdi class="secno">4.6.6.3 </bdi>Move Example</h5><a class="self-link" href="#move-example" aria-label="Permalink for Section 4.6.6.3"></a></div>
+<p>This example shows how to rename the <code>items</code> path item to <code>new-items</code> using a sequence of overlay actions:</p>
+<ol>
+<li>Use an <code>update</code> action to ensure the target path item exists.</li>
+<li>Use a <code>copy</code> action to copy the source path item to the target.</li>
+<li>Use a <code>remove</code> action to delete the original source path item.</li>
+</ol>
+<section id="source-description-1"><div class="header-wrapper"><h6 id="x4-6-6-3-1-source-description"><bdi class="secno">4.6.6.3.1 </bdi>Source Description</h6><a class="self-link" href="#source-description-1" aria-label="Permalink for Section 4.6.6.3.1"></a></div>
+<pre class="nohighlight" tabindex="0"><code><span class="hljs-attr">openapi:</span> <span class="hljs-number">3.2</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">info:</span>
+  <span class="hljs-attr">title:</span> <span class="hljs-string">Example</span> <span class="hljs-string">API</span>
+  <span class="hljs-attr">version:</span> <span class="hljs-number">1.0</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">paths:</span>
+  <span class="hljs-string">/items:</span>
+    <span class="hljs-attr">get:</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">200:</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">OK</span>
+  <span class="hljs-string">/some-items:</span>
+    <span class="hljs-attr">delete:</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">200:</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">OK</span>
+</code></pre>
+</section><section id="overlay-2"><div class="header-wrapper"><h6 id="x4-6-6-3-2-overlay"><bdi class="secno">4.6.6.3.2 </bdi>Overlay</h6><a class="self-link" href="#overlay-2" aria-label="Permalink for Section 4.6.6.3.2"></a></div>
+<pre class="nohighlight" tabindex="0"><code><span class="hljs-attr">overlay:</span> <span class="hljs-number">1.1</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">info:</span>
+  <span class="hljs-attr">title:</span> <span class="hljs-string">Update</span> <span class="hljs-string">the</span> <span class="hljs-string">path</span> <span class="hljs-string">for</span> <span class="hljs-string">an</span> <span class="hljs-string">API</span> <span class="hljs-string">endpoint</span>
+  <span class="hljs-attr">version:</span> <span class="hljs-number">1.0</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">actions:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">target:</span> <span class="hljs-string">'$.paths'</span>
+    <span class="hljs-attr">update:</span> { <span class="hljs-string">"/new-items"</span><span class="hljs-string">:</span> {} }
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">target:</span> <span class="hljs-string">'$.paths["/new-items"]'</span>
+    <span class="hljs-attr">copy:</span> <span class="hljs-string">'$.paths["/items"]'</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">target:</span> <span class="hljs-string">'$.paths["/items"]'</span>
+    <span class="hljs-attr">remove:</span> <span class="hljs-literal">true</span>
+    <span class="hljs-attr">description:</span> <span class="hljs-string">'moves (renames) the "items" path item to "new-items"'</span>
+</code></pre>
+</section><section id="result-description-1"><div class="header-wrapper"><h6 id="x4-6-6-3-3-result-description"><bdi class="secno">4.6.6.3.3 </bdi>Result Description</h6><a class="self-link" href="#result-description-1" aria-label="Permalink for Section 4.6.6.3.3"></a></div>
+<pre class="nohighlight" tabindex="0"><code><span class="hljs-attr">openapi:</span> <span class="hljs-number">3.2</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">info:</span>
+  <span class="hljs-attr">title:</span> <span class="hljs-string">Example</span> <span class="hljs-string">API</span>
+  <span class="hljs-attr">version:</span> <span class="hljs-number">1.0</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">paths:</span>
+  <span class="hljs-string">/new-items:</span>
+    <span class="hljs-attr">get:</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">200:</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">OK</span>
+  <span class="hljs-string">/some-items:</span>
+    <span class="hljs-attr">delete:</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">200:</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">OK</span>
+</code></pre>
+</section></section><section id="reusable-action-reference-example-overrides"><div class="header-wrapper"><h5 id="x4-6-6-4-reusable-action-reference-example-overrides"><bdi class="secno">4.6.6.4 </bdi>Reusable Action Reference Example - Overrides</h5><a class="self-link" href="#reusable-action-reference-example-overrides" aria-label="Permalink for Section 4.6.6.4"></a></div>
+<p>This example shows how a reusable action can provide shared update content while a reusable action reference supplies the <code>target</code> locally. In this case, each reference reuses the same error response definition but supplies a different <code>target</code> so the update is applied to different operations.</p>
+<section id="source-description-2"><div class="header-wrapper"><h6 id="x4-6-6-4-1-source-description"><bdi class="secno">4.6.6.4.1 </bdi>Source Description</h6><a class="self-link" href="#source-description-2" aria-label="Permalink for Section 4.6.6.4.1"></a></div>
+<pre class="nohighlight" tabindex="0"><code><span class="hljs-attr">openapi:</span> <span class="hljs-number">3.2</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">info:</span>
+  <span class="hljs-attr">title:</span> <span class="hljs-string">Example</span> <span class="hljs-string">API</span>
+  <span class="hljs-attr">version:</span> <span class="hljs-number">1.0</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">paths:</span>
+  <span class="hljs-string">/items:</span>
+    <span class="hljs-attr">get:</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">200:</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">OK</span>
+  <span class="hljs-string">/some-items:</span>
+    <span class="hljs-attr">delete:</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">200:</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">OK</span>
+</code></pre>
+</section><section id="overlay-3"><div class="header-wrapper"><h6 id="x4-6-6-4-2-overlay"><bdi class="secno">4.6.6.4.2 </bdi>Overlay</h6><a class="self-link" href="#overlay-3" aria-label="Permalink for Section 4.6.6.4.2"></a></div>
+<pre class="nohighlight" tabindex="0"><code><span class="hljs-attr">overlay:</span> <span class="hljs-number">1.2</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">info:</span>
+  <span class="hljs-attr">title:</span> <span class="hljs-string">Use</span> <span class="hljs-string">reusable</span> <span class="hljs-string">actions</span> <span class="hljs-string">to</span> <span class="hljs-string">insert</span> <span class="hljs-string">error</span> <span class="hljs-string">responses</span>
+  <span class="hljs-attr">version:</span> <span class="hljs-number">1.0</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">components:</span>
+  <span class="hljs-attr">actions:</span>
+    <span class="hljs-attr">errorResponse:</span>
+      <span class="hljs-attr">fields:</span>
+        <span class="hljs-attr">update:</span>
+          <span class="hljs-attr">404:</span>
+            <span class="hljs-attr">description:</span> <span class="hljs-string">Not</span> <span class="hljs-string">Found</span>
+            <span class="hljs-attr">content:</span>
+              <span class="hljs-attr">application/json:</span>
+                <span class="hljs-attr">schema:</span>
+                  <span class="hljs-attr">type:</span> <span class="hljs-string">object</span>
+                  <span class="hljs-attr">properties:</span>
+                    <span class="hljs-attr">message:</span>
+                      <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+      <span class="hljs-attr">description:</span> <span class="hljs-string">Adds</span> <span class="hljs-string">an</span> <span class="hljs-string">error</span> <span class="hljs-string">response</span> <span class="hljs-string">to</span> <span class="hljs-string">the</span> <span class="hljs-string">operation</span>
+<span class="hljs-attr">actions:</span>
+<span class="hljs-bullet">-</span> <span class="hljs-string">$ref:</span> <span class="hljs-string">'#/components/actions/errorResponse'</span>
+  <span class="hljs-attr">target:</span> <span class="hljs-string">"$.paths['/items'].get.responses"</span>
+<span class="hljs-bullet">-</span> <span class="hljs-string">$ref:</span> <span class="hljs-string">'#/components/actions/errorResponse'</span>
+  <span class="hljs-attr">target:</span> <span class="hljs-string">"$.paths['/some-items'].delete.responses"</span>
+</code></pre>
+</section><section id="result-description-2"><div class="header-wrapper"><h6 id="x4-6-6-4-3-result-description"><bdi class="secno">4.6.6.4.3 </bdi>Result Description</h6><a class="self-link" href="#result-description-2" aria-label="Permalink for Section 4.6.6.4.3"></a></div>
+<pre class="nohighlight" tabindex="0"><code><span class="hljs-attr">openapi:</span> <span class="hljs-number">3.2</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">info:</span>
+  <span class="hljs-attr">title:</span> <span class="hljs-string">Example</span> <span class="hljs-string">API</span>
+  <span class="hljs-attr">version:</span> <span class="hljs-number">1.0</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">paths:</span>
+  <span class="hljs-string">/items:</span>
+    <span class="hljs-attr">get:</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">200:</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">OK</span>
+        <span class="hljs-attr">404:</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">Not</span> <span class="hljs-string">Found</span>
+          <span class="hljs-attr">content:</span>
+            <span class="hljs-attr">application/json:</span>
+              <span class="hljs-attr">schema:</span>
+                <span class="hljs-attr">type:</span> <span class="hljs-string">object</span>
+                <span class="hljs-attr">properties:</span>
+                  <span class="hljs-attr">message:</span>
+                    <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+  <span class="hljs-string">/some-items:</span>
+    <span class="hljs-attr">delete:</span>
+      <span class="hljs-attr">responses:</span>
+        <span class="hljs-attr">200:</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">OK</span>
+        <span class="hljs-attr">404:</span>
+          <span class="hljs-attr">description:</span> <span class="hljs-string">Not</span> <span class="hljs-string">Found</span>
+          <span class="hljs-attr">content:</span>
+            <span class="hljs-attr">application/json:</span>
+              <span class="hljs-attr">schema:</span>
+                <span class="hljs-attr">type:</span> <span class="hljs-string">object</span>
+                <span class="hljs-attr">properties:</span>
+                  <span class="hljs-attr">message:</span>
+                    <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+</code></pre>
+</section></section></section></section><section id="specification-extensions"><div class="header-wrapper"><h3 id="x4-7-specification-extensions"><bdi class="secno">4.7 </bdi>Specification Extensions</h3><a class="self-link" href="#specification-extensions" aria-label="Permalink for Section 4.7"></a></div>
+<p>While the Overlay Specification tries to accommodate most use cases, additional data can be added to extend the specification at certain points.</p>
+<p>The extension properties are implemented as patterned fields that are always prefixed by <code>"x-"</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Field Pattern</th>
+<th style="text-align:center">Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span id="overlay-extensions"></span>^x-</td>
+<td style="text-align:center">Any</td>
+<td>Allows extensions to the Overlay Specification. The field name <em class="rfc2119">MUST</em> begin with <code>x-</code>, for example, <code>x-internal-id</code>. Field names beginning <code>x-oai-</code> and <code>x-oas-</code> are reserved for uses defined by the <a href="https://www.openapis.org/">OpenAPI Initiative</a>. The value <em class="rfc2119">MAY</em> be <code>null</code>, a primitive, an array or an object.</td>
+</tr>
+</tbody>
+</table>
+<p>The extensions may or may not be supported by the available tooling, but those may be extended as well to add requested support (if tools are internal or open-sourced).</p>
+</section><section id="file-naming-convention"><div class="header-wrapper"><h3 id="x4-8-file-naming-convention"><bdi class="secno">4.8 </bdi>File Naming Convention</h3><a class="self-link" href="#file-naming-convention" aria-label="Permalink for Section 4.8"></a></div>
+<p>Overlay files <em class="rfc2119">MAY</em> choose to follow the convention of a <code>purpose.overlay.yaml</code> file naming pattern.
+Other file naming conventions are also supported.</p>
+</section><section id="rfc9535-compliance"><div class="header-wrapper"><h3 id="x4-9-rfc9535-compliance"><bdi class="secno">4.9 </bdi>RFC9535 Compliance</h3><a class="self-link" href="#rfc9535-compliance" aria-label="Permalink for Section 4.9"></a></div>
+<p>[<cite><a class="bibref" data-link-type="biblio" href="#bib-rfc9535" title="JSONPath: Query Expressions for JSON">RFC9535</a></cite>] is a recent specification and libraries implementing JSONPath support might predate the RFC. Those libraries might differ entirely (expressions syntax is incompatible), or implement additional capabilities (superset of the RFC). A tool or library <em class="rfc2119">MUST</em> fully implement [<cite><a class="bibref" data-link-type="biblio" href="#bib-rfc9535" title="JSONPath: Query Expressions for JSON">RFC9535</a></cite>] when parsing and expanding JSONPath query expressions to be compliant with the Overlay specification.</p>
+<p>Interoperable Overlay Documents <em class="rfc2119">MUST</em> use RFC9535 JSONPath query expressions and <em class="rfc2119">MUST NOT</em> use tool-specific JSONPath extensions.</p>
+</section><section id="comments-in-openapi-descriptions"><div class="header-wrapper"><h3 id="x4-10-comments-in-openapi-descriptions"><bdi class="secno">4.10 </bdi>Comments in OpenAPI Descriptions</h3><a class="self-link" href="#comments-in-openapi-descriptions" aria-label="Permalink for Section 4.10"></a></div>
+<p>Some formats, like <a href="https://yaml.org/">YAML</a> or <a href="https://jsonc.org/">JSONC</a>, support using comments which do not impact the semantic meaning of the description. Applying Overlay Actions to a description <em class="rfc2119">MAY</em> result in the loss of such comments in the updated description. The exact behavior is specific to the tool implementing the Overlay Specification.</p>
+</section></section><section class="appendix" id="appendix-a-revision-history"><div class="header-wrapper"><h2 id="a-appendix-a-revision-history"><bdi class="secno">A. </bdi>Appendix A: Revision History</h2><a class="self-link" href="#appendix-a-revision-history" aria-label="Permalink for Appendix A."></a></div>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.2.0</td>
+<td>2026-09-22</td>
+<td>Release of the Overlay Specification 1.2.0</td>
+</tr>
+<tr>
+<td>1.1.0</td>
+<td>2026-01-14</td>
+<td>Release of the Overlay Specification 1.1.0</td>
+</tr>
+<tr>
+<td>1.0.0</td>
+<td>2024-10-17</td>
+<td>First release of the Overlay Specification</td>
+</tr>
+</tbody>
+</table>
+</section><section class="appendix" id="appendix-b-examples-of-base-uri-determination-and-identifier-resolution"><div class="header-wrapper"><h2 id="b-appendix-b-examples-of-base-uri-determination-and-identifier-resolution"><bdi class="secno">B. </bdi>Appendix B: Examples of Base URI Determination and Identifier Resolution</h2><a class="self-link" href="#appendix-b-examples-of-base-uri-determination-and-identifier-resolution" aria-label="Permalink for Appendix B."></a></div>
+<p>This appendix provides concrete examples demonstrating how the <a href="#overlay-self"><code>$self</code></a> field, Source Description URLs, and relative references work together across different deployment scenarios.</p>
+<section id="base-uri-within-content-using-self"><div class="header-wrapper"><h3 id="b-1-base-uri-within-content-using-self"><bdi class="secno">B.1 </bdi>Base URI Within Content (Using <code>$self</code>)</h3><a class="self-link" href="#base-uri-within-content-using-self" aria-label="Permalink for Appendix B.1"></a></div>
+<p>Assume the following Overlay document is retrieved from <code>file:///Users/dev/projects/overlays/purchase.overlay.yaml</code>:</p>
+<pre class="nohighlight" tabindex="0"><code><span class="hljs-attr">overlay:</span> <span class="hljs-number">1.2</span><span class="hljs-number">.0</span>
+<span class="hljs-string">$self:</span> <span class="hljs-string">https://example.com/overlays/purchase.overlay.yaml</span>
+<span class="hljs-attr">info:</span>
+  <span class="hljs-attr">title:</span> <span class="hljs-string">Purchase</span> <span class="hljs-string">overlay</span>
+  <span class="hljs-attr">version:</span> <span class="hljs-number">1.0</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">extends:</span> <span class="hljs-string">../openapi/petstore.yaml</span>
+<span class="hljs-attr">actions:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">target:</span> <span class="hljs-string">'$.info'</span>
+    <span class="hljs-attr">update:</span>
+      <span class="hljs-attr">x-overlay:</span> <span class="hljs-string">purchase</span>
+</code></pre>
+<p>The relative <code>extends</code> URI <code>../openapi/petstore.yaml</code> resolves against the <code>$self</code> base URI <code>https://example.com/overlays/purchase.overlay.yaml</code>, producing <code>https://example.com/openapi/petstore.yaml</code>, regardless of the retrieval URI.</p>
+</section><section id="base-uri-from-the-retrieval-uri-no-self"><div class="header-wrapper"><h3 id="b-2-base-uri-from-the-retrieval-uri-no-self"><bdi class="secno">B.2 </bdi>Base URI From the Retrieval URI (No <code>$self</code>)</h3><a class="self-link" href="#base-uri-from-the-retrieval-uri-no-self" aria-label="Permalink for Appendix B.2"></a></div>
+<p>If the same Overlay document does not define <code>$self</code>:</p>
+<pre class="nohighlight" tabindex="0"><code><span class="hljs-attr">overlay:</span> <span class="hljs-number">1.2</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">info:</span>
+  <span class="hljs-attr">title:</span> <span class="hljs-string">Purchase</span> <span class="hljs-string">overlay</span>
+  <span class="hljs-attr">version:</span> <span class="hljs-number">1.0</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">extends:</span> <span class="hljs-string">../openapi/petstore.yaml</span>
+<span class="hljs-attr">actions:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">target:</span> <span class="hljs-string">'$.info'</span>
+    <span class="hljs-attr">update:</span>
+      <span class="hljs-attr">x-overlay:</span> <span class="hljs-string">purchase</span>
+</code></pre>
+<p>Retrieved from <code>file:///Users/dev/projects/overlays/purchase.overlay.yaml</code>, the relative <code>extends</code> URI resolves to <code>file:///Users/dev/projects/openapi/petstore.yaml</code>.</p>
+</section><section id="base-uri-from-encapsulating-entity"><div class="header-wrapper"><h3 id="b-3-base-uri-from-encapsulating-entity"><bdi class="secno">B.3 </bdi>Base URI From Encapsulating Entity</h3><a class="self-link" href="#base-uri-from-encapsulating-entity" aria-label="Permalink for Appendix B.3"></a></div>
+<p>Per <a href="https://tools.ietf.org/html/rfc3986#section-5.1.2">RFC3986 Section 5.1.2</a>, the base URI can be provided by an encapsulating entity. For example, in a <code>multipart/related</code> response where an Overlay document is embedded:</p>
+<pre class="nohighlight" tabindex="0"><code><span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>multipart/related; boundary=example; type=application/json
+
+--example
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>application/json
+<span class="hljs-attribute">Content-Location</span><span class="hljs-punctuation">: </span>https://example.com/overlays/purchase.overlay.json
+
+{
+  "overlay": "1.2.0",
+  "info": {"title": "Purchase overlay", "version": "1.0.0"},
+  "extends": "../openapi/petstore.json",
+  "actions": [
+    {
+      "target": "$.info",
+      "update": {"x-overlay": "purchase"}
+    }
+  ]
+}
+--example--
+</code></pre>
+<p>The <code>Content-Location</code> header provides the base URI (<code>https://example.com/overlays/purchase.overlay.json</code>), so <code>../openapi/petstore.json</code> resolves to <code>https://example.com/openapi/petstore.json</code> even without a <code>$self</code> field.</p>
+</section><section id="application-specific-default-base-uri"><div class="header-wrapper"><h3 id="b-4-application-specific-default-base-uri"><bdi class="secno">B.4 </bdi>Application-Specific Default Base URI</h3><a class="self-link" href="#application-specific-default-base-uri" aria-label="Permalink for Appendix B.4"></a></div>
+<p>Per <a href="https://tools.ietf.org/html/rfc3986#section-5.1.4">RFC3986 Section 5.1.4</a>, applications may define default base URIs. For documents loaded without explicit retrieval URIs (e.g., from a database), implementations typically generate a unique base URI per document using a fixed prefix plus a unique identifier.</p>
+<p>For example, an API management platform might construct base URIs as <code>https://overlays.example.com/{uuid}</code> for each document:</p>
+<pre class="nohighlight" tabindex="0"><code><span class="hljs-attr">overlay:</span> <span class="hljs-number">1.2</span><span class="hljs-number">.0</span>
+<span class="hljs-comment"># No $self field</span>
+<span class="hljs-comment"># Loaded from database, assigned base URI: https://overlays.example.com/a7b3c4d5</span>
+<span class="hljs-attr">info:</span>
+  <span class="hljs-attr">title:</span> <span class="hljs-string">Purchase</span> <span class="hljs-string">overlay</span>
+  <span class="hljs-attr">version:</span> <span class="hljs-number">1.0</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">extends:</span> <span class="hljs-string">specs/petstore.yaml</span>  <span class="hljs-comment"># Resolves using application default</span>
+<span class="hljs-attr">actions:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">target:</span> <span class="hljs-string">'$.info'</span>
+    <span class="hljs-attr">update:</span>
+      <span class="hljs-attr">x-overlay:</span> <span class="hljs-string">purchase</span>
+</code></pre>
+<p>If the application assigns base URI <code>https://overlays.example.com/a7b3c4d5</code> to this document, then <code>specs/petstore.yaml</code> resolves to <code>https://overlays.example.com/specs/petstore.yaml</code>.</p>
+</section><section id="resolving-relative-self"><div class="header-wrapper"><h3 id="b-5-resolving-relative-self"><bdi class="secno">B.5 </bdi>Resolving Relative <code>$self</code></h3><a class="self-link" href="#resolving-relative-self" aria-label="Permalink for Appendix B.5"></a></div>
+<p>When <code>$self</code> is itself a relative URI-reference, it must be resolved before being used as a base URI:</p>
+<pre class="nohighlight" tabindex="0"><code><span class="hljs-attr">overlay:</span> <span class="hljs-number">1.2</span><span class="hljs-number">.0</span>
+<span class="hljs-string">$self:</span> <span class="hljs-string">overlays/purchase.overlay.yaml</span>
+<span class="hljs-attr">info:</span>
+  <span class="hljs-attr">title:</span> <span class="hljs-string">Purchase</span> <span class="hljs-string">overlay</span>
+  <span class="hljs-attr">version:</span> <span class="hljs-number">1.0</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">extends:</span> <span class="hljs-string">../openapi/petstore.yaml</span>
+<span class="hljs-attr">actions:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">target:</span> <span class="hljs-string">'$.info'</span>
+    <span class="hljs-attr">update:</span>
+      <span class="hljs-attr">x-overlay:</span> <span class="hljs-string">purchase</span>
+</code></pre>
+<p>Retrieved from <code>https://example.com/v2/api-description.yaml</code>:</p>
+<ol>
+<li>First, resolve the <code>$self</code> relative reference <code>overlays/purchase.overlay.yaml</code> against the retrieval URI <code>https://example.com/v2/api-description.yaml</code>, which resolves to <code>https://example.com/v2/overlays/purchase.overlay.yaml</code> per <a href="https://tools.ietf.org/html/rfc3986#section-5.2">RFC3986 Section 5.2</a>.</li>
+<li>Then resolve the <code>extends</code> relative reference <code>../openapi/petstore.yaml</code> against the resolved <code>$self</code> base URI <code>https://example.com/v2/overlays/purchase.overlay.yaml</code>, which resolves to <code>https://example.com/v2/openapi/petstore.yaml</code>.</li>
+</ol>
+</section><section id="why-potential-target-documents-should-be-checked-for-self"><div class="header-wrapper"><h3 id="b-6-why-potential-target-documents-should-be-checked-for-self"><bdi class="secno">B.6 </bdi>Why Potential Target Documents Should Be Checked for <code>$self</code></h3><a class="self-link" href="#why-potential-target-documents-should-be-checked-for-self" aria-label="Permalink for Appendix B.6"></a></div>
+<p>An Overlay may be given this <code>extends</code> value:</p>
+<pre class="nohighlight" tabindex="0"><code><span class="hljs-attr">overlay:</span> <span class="hljs-number">1.2</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">info:</span>
+  <span class="hljs-attr">title:</span> <span class="hljs-string">Overlay</span> <span class="hljs-string">for</span> <span class="hljs-string">approved</span> <span class="hljs-string">API</span> <span class="hljs-string">description</span>
+  <span class="hljs-attr">version:</span> <span class="hljs-number">1.0</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">extends:</span> <span class="hljs-string">https://apis.example.com/approved/petstore.yaml</span>
+<span class="hljs-attr">actions:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">target:</span> <span class="hljs-string">'$.info'</span>
+    <span class="hljs-attr">update:</span>
+      <span class="hljs-attr">x-overlay:</span> <span class="hljs-string">approved</span>
+</code></pre>
+<p>A candidate target OpenAPI description might be retrieved from <code>https://cdn.example.net/mirror/petstore.yaml</code> while declaring:</p>
+<pre class="nohighlight" tabindex="0"><code><span class="hljs-attr">openapi:</span> <span class="hljs-number">3.2</span><span class="hljs-number">.0</span>
+<span class="hljs-string">$self:</span> <span class="hljs-string">https://apis.example.com/approved/petstore.yaml</span>
+<span class="hljs-attr">info:</span>
+  <span class="hljs-attr">title:</span> <span class="hljs-string">Petstore</span>
+  <span class="hljs-attr">version:</span> <span class="hljs-number">1.0</span><span class="hljs-number">.0</span>
+<span class="hljs-attr">paths:</span> {}
+</code></pre>
+<p>Because <code>extends</code> is identifier-based, the match succeeds using the target description’s <code>$self</code> URI, even though retrieval occurred from a different location.</p>
+
+</section></section><section id="references" class="appendix"><div class="header-wrapper"><h2 id="c-references"><bdi class="secno">C. </bdi>References</h2><a class="self-link" href="#references" aria-label="Permalink for Appendix C."></a></div><section id="normative-references"><div class="header-wrapper"><h3 id="c-1-normative-references"><bdi class="secno">C.1 </bdi>Normative references</h3><a class="self-link" href="#normative-references" aria-label="Permalink for Appendix C.1"></a></div>
+    
+    <dl class="bibliography"><dt id="bib-commonmark">[CommonMark]</dt><dd>
+      <a href="https://spec.commonmark.org/"><cite>CommonMark Spec</cite></a>. URL: <a href="https://spec.commonmark.org/">https://spec.commonmark.org/</a>
+    </dd><dt id="bib-commonmark-0-27">[CommonMark-0.27]</dt><dd>
+      <a href="https://spec.commonmark.org/0.27/"><cite>CommonMark Spec, Version 0.27</cite></a>. John MacFarlane. 18 November 2016. URL: <a href="https://spec.commonmark.org/0.27/">https://spec.commonmark.org/0.27/</a>
+    </dd><dt id="bib-openapi">[OpenAPI]</dt><dd>
+      <a href="https://www.openapis.org/"><cite>OpenAPI Specification</cite></a>. Darrell Miller; Jason Harmon; Jeremy Whitlock; Marsh Gardiner; Mike Ralphson; Ron Ratovsky; Tony Tam; Uri Sarid.  OpenAPI Initiative. URL: <a href="https://www.openapis.org/">https://www.openapis.org/</a>
+    </dd><dt id="bib-rfc2119">[RFC2119]</dt><dd>
+      <a href="https://www.rfc-editor.org/info/rfc2119/"><cite>Key words for use in RFCs to Indicate Requirement Levels</cite></a>. S. Bradner.  IETF. March 1997. Best Current Practice. URL: <a href="https://www.rfc-editor.org/info/rfc2119/">https://www.rfc-editor.org/info/rfc2119/</a>
+    </dd><dt id="bib-rfc8174">[RFC8174]</dt><dd>
+      <a href="https://www.rfc-editor.org/info/rfc8174/"><cite>Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words</cite></a>. B. Leiba.  IETF. May 2017. Best Current Practice. URL: <a href="https://www.rfc-editor.org/info/rfc8174/">https://www.rfc-editor.org/info/rfc8174/</a>
+    </dd><dt id="bib-rfc8259">[RFC8259]</dt><dd>
+      <a href="https://www.rfc-editor.org/info/rfc8259/"><cite>The JavaScript Object Notation (JSON) Data Interchange Format</cite></a>. T. Bray, Ed. IETF. December 2017. Internet Standard. URL: <a href="https://www.rfc-editor.org/info/rfc8259/">https://www.rfc-editor.org/info/rfc8259/</a>
+    </dd><dt id="bib-rfc9512">[RFC9512]</dt><dd>
+      <a href="https://www.rfc-editor.org/info/rfc9512/"><cite>YAML Media Type</cite></a>. R. Polli; E. Wilde; E. Aro.  IETF. February 2024. Informational. URL: <a href="https://www.rfc-editor.org/info/rfc9512/">https://www.rfc-editor.org/info/rfc9512/</a>
+    </dd><dt id="bib-rfc9535">[RFC9535]</dt><dd>
+      <a href="https://www.rfc-editor.org/info/rfc9535/"><cite>JSONPath: Query Expressions for JSON</cite></a>. S. Gössner, Ed.; G. Normington, Ed.; C. Bormann, Ed. IETF. February 2024. Proposed Standard. URL: <a href="https://www.rfc-editor.org/info/rfc9535/">https://www.rfc-editor.org/info/rfc9535/</a>
+    </dd><dt id="bib-yaml">[YAML]</dt><dd>
+      <a href="http://yaml.org/spec/1.2/spec.html"><cite>YAML Ain’t Markup Language (YAML™) Version 1.2</cite></a>. Oren Ben-Kiki; Clark Evans; Ingy döt Net. 1 October 2009. URL: <a href="http://yaml.org/spec/1.2/spec.html">http://yaml.org/spec/1.2/spec.html</a>
+    </dd></dl>
+  </section></section><p role="navigation" id="back-to-top">
+    <a href="#title"><abbr title="Back to Top">↑</abbr></a>
+  </p><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-definitions" aria-label="Links in this document to definition: Definitions">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-definitions" aria-label="Permalink for definition: Definitions. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+      <li>Not referenced in this document.</li>
+    </ul>
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-overlay" aria-label="Links in this document to definition: Overlay">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-overlay" aria-label="Permalink for definition: Overlay. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+      <li>Not referenced in this document.</li>
+    </ul>
+    </div><script id="respec-highlight-vars">(() => {
+// @ts-check
+
+if (document.respec) {
+  document.respec.ready.then(setupVarHighlighter);
+} else {
+  setupVarHighlighter();
+}
+
+function setupVarHighlighter() {
+  document
+    .querySelectorAll("var")
+    .forEach(varElem => varElem.addEventListener("click", highlightListener));
+}
+
+/**
+ * @param {MouseEvent} ev
+ */
+function highlightListener(ev) {
+  ev.stopPropagation();
+  const varElem = /** @type {HTMLElement} */ (ev.target);
+  const hightligtedElems = highlightVars(varElem);
+  const resetListener = () => {
+    const hlColor = getHighlightColor(varElem);
+    hightligtedElems.forEach(el => removeHighlight(el, hlColor));
+    [...HL_COLORS.keys()].forEach(key => HL_COLORS.set(key, true));
+  };
+  if (hightligtedElems.length) {
+    document.body.addEventListener("click", resetListener, { once: true });
+  }
+}
+
+// availability of highlight colors. colors from var.css
+const HL_COLORS = new Map([
+  ["respec-hl-c1", true],
+  ["respec-hl-c2", true],
+  ["respec-hl-c3", true],
+  ["respec-hl-c4", true],
+  ["respec-hl-c5", true],
+  ["respec-hl-c6", true],
+  ["respec-hl-c7", true],
+]);
+
+/**
+ * @param {HTMLElement} target
+ */
+function getHighlightColor(target) {
+  // return current colors if applicable
+  const { value } = target.classList;
+  const re = /respec-hl-\w+/;
+  const activeClass = re.test(value) && value.match(re);
+  if (activeClass) return activeClass[0];
+
+  // first color preference
+  if (HL_COLORS.get("respec-hl-c1") === true) return "respec-hl-c1";
+
+  // otherwise get some other available color
+  return [...HL_COLORS.keys()].find(c => HL_COLORS.get(c)) || "respec-hl-c1";
+}
+
+/**
+ * @param {HTMLElement} varElem
+ */
+function highlightVars(varElem) {
+  const textContent = norm(varElem.textContent);
+  const parent = /** @type {HTMLElement} */ (
+    varElem.closest(".algorithm, section")
+  );
+  if (!parent) return [];
+  const highlightColor = getHighlightColor(varElem);
+
+  const varsToHighlight = [...parent.querySelectorAll("var")].filter(
+    el =>
+      norm(el.textContent) === textContent &&
+      el.closest(".algorithm, section") === parent
+  );
+
+  // update availability of highlight color
+  const colorStatus = varsToHighlight[0].classList.contains("respec-hl");
+  HL_COLORS.set(highlightColor, colorStatus);
+
+  // highlight vars
+  if (colorStatus) {
+    varsToHighlight.forEach(el => removeHighlight(el, highlightColor));
+    return [];
+  } else {
+    varsToHighlight.forEach(el => addHighlight(el, highlightColor));
+  }
+  return varsToHighlight;
+}
+
+/**
+ * @param {HTMLElement} el
+ * @param {string} highlightColor
+ */
+function removeHighlight(el, highlightColor) {
+  el.classList.remove("respec-hl", highlightColor);
+  // clean up empty class attributes so they don't come in export
+  if (!el.classList.length) el.removeAttribute("class");
+}
+
+/**
+ * @param {HTMLElement} elem
+ * @param {string} highlightColor
+ */
+function addHighlight(elem, highlightColor) {
+  elem.classList.add("respec-hl", highlightColor);
+}
+
+/**
+ * Same as `norm` from src/core/utils, but our build process doesn't allow
+ * imports in runtime scripts, so duplicated here.
+ * @param {string} str
+ */
+function norm(str) {
+  return str.trim().replace(/\s+/g, " ");
+}
+})()</script><script id="respec-dfn-panel">(() => {
+// @ts-check
+if (document.respec) {
+  document.respec.ready.then(setupPanel);
+} else {
+  setupPanel();
+}
+
+function setupPanel() {
+  const listener = panelListener();
+  document.body.addEventListener("keydown", listener);
+  document.body.addEventListener("click", listener);
+}
+
+function panelListener() {
+  /** @type {HTMLElement | null} */
+  let panel = null;
+  /**
+   * @param {KeyboardEvent|MouseEvent} event
+   */
+  return event => {
+    const { target, type } = event;
+
+    if (!(target instanceof HTMLElement)) return;
+
+    // For keys, we only care about Enter key to activate the panel
+    // otherwise it's activated via a click.
+    if (
+      type === "keydown" &&
+      /** @type {KeyboardEvent} */ (event).key !== "Enter"
+    )
+      return;
+
+    const action = deriveAction(event);
+
+    switch (action) {
+      case "show": {
+        hidePanel(panel);
+        /** @type {HTMLElement | null} */
+        const dfn = target.closest("dfn, .index-term");
+        if (!dfn?.id) break;
+        panel = document.getElementById(`dfn-panel-for-${dfn.id}`);
+        if (!panel) break;
+        const coords = deriveCoordinates(
+          /** @type {MouseEvent|KeyboardEvent} */ (event)
+        );
+        displayPanel(dfn, panel, coords);
+        break;
+      }
+      case "dock": {
+        if (panel) {
+          panel.style.left = "";
+          panel.style.top = "";
+          panel.classList.add("docked");
+        }
+        break;
+      }
+      case "hide": {
+        hidePanel(panel);
+        panel = null;
+        break;
+      }
+    }
+  };
+}
+
+/**
+ * @param {MouseEvent|KeyboardEvent} event
+ */
+function deriveCoordinates(event) {
+  const target = /** @type HTMLElement */ (event.target);
+
+  // We prevent synthetic AT clicks from putting
+  // the dialog in a weird place. The AT events sometimes
+  // lack coordinates, so they have clientX/Y = 0
+  const rect = target.getBoundingClientRect();
+  if (
+    event instanceof MouseEvent &&
+    event.clientX >= rect.left &&
+    event.clientY >= rect.top
+  ) {
+    // The event probably happened inside the bounding rect...
+    return { x: event.clientX, y: event.clientY };
+  }
+
+  // Offset to the middle of the element
+  const x = rect.x + rect.width / 2;
+  // Placed at the bottom of the element
+  const y = rect.y + rect.height;
+  return { x, y };
+}
+
+/**
+ * @param {Event} event
+ */
+function deriveAction(event) {
+  const target = /** @type {HTMLElement} */ (event.target);
+  const hitALink = !!target.closest("a");
+  if (target.closest("dfn:not([data-cite]), .index-term")) {
+    return hitALink ? "none" : "show";
+  }
+  if (target.closest(".dfn-panel")) {
+    if (hitALink) {
+      return target.classList.contains("self-link") ? "hide" : "dock";
+    }
+
+    const panel = /** @type {HTMLElement} */ (target.closest(".dfn-panel"));
+    return panel.classList.contains("docked") ? "hide" : "none";
+  }
+  if (document.querySelector(".dfn-panel:not([hidden])")) {
+    return "hide";
+  }
+  return "none";
+}
+
+/**
+ * @param {HTMLElement} dfn
+ * @param {HTMLElement} panel
+ * @param {{ x: number, y: number }} clickPosition
+ */
+function displayPanel(dfn, panel, { x, y }) {
+  panel.hidden = false;
+  // distance (px) between edge of panel and the pointing triangle (caret)
+  const MARGIN = 20;
+
+  const dfnRects = dfn.getClientRects();
+  // Find the `top` offset when the `dfn` can be spread across multiple lines
+  let closestTop = 0;
+  let minDiff = Infinity;
+  for (const rect of dfnRects) {
+    const { top, bottom } = rect;
+    const diffFromClickY = Math.abs((top + bottom) / 2 - y);
+    if (diffFromClickY < minDiff) {
+      minDiff = diffFromClickY;
+      closestTop = top;
+    }
+  }
+
+  const top = window.scrollY + closestTop + dfnRects[0].height;
+  const left = x - MARGIN;
+  panel.style.left = `${left}px`;
+  panel.style.top = `${top}px`;
+
+  // Find if the panel is flowing out of the window
+  const panelRect = panel.getBoundingClientRect();
+  const SCREEN_WIDTH = Math.min(window.innerWidth, window.screen.width);
+  if (panelRect.right > SCREEN_WIDTH) {
+    const newLeft = Math.max(MARGIN, x + MARGIN - panelRect.width);
+    const newCaretOffset = left - newLeft;
+    panel.style.left = `${newLeft}px`;
+    /** @type {HTMLElement | null} */
+    const caret = panel.querySelector(".caret");
+    if (caret) caret.style.left = `${newCaretOffset}px`;
+  }
+
+  // As it's a dialog, we trap focus.
+  // TODO: when <dialog> becomes a implemented, we should really
+  // use that.
+  trapFocus(panel, dfn);
+}
+
+/**
+ * @param {HTMLElement} panel
+ * @param {HTMLElement} dfn
+ * @returns
+ */
+function trapFocus(panel, dfn) {
+  /** @type NodeListOf<HTMLAnchorElement> elements */
+  const anchors = panel.querySelectorAll("a[href]");
+  // No need to trap focus
+  if (!anchors.length) return;
+
+  // Move focus to first anchor element
+  const first = anchors.item(0);
+  first.focus();
+
+  const trapListener = createTrapListener(anchors, panel, dfn);
+  panel.addEventListener("keydown", trapListener);
+
+  // Hiding the panel releases the trap
+  const mo = new MutationObserver(records => {
+    const [record] = records;
+    const target = /** @type HTMLElement */ (record.target);
+    if (target.hidden) {
+      panel.removeEventListener("keydown", trapListener);
+      mo.disconnect();
+    }
+  });
+  mo.observe(panel, { attributes: true, attributeFilter: ["hidden"] });
+}
+
+/**
+ *
+ * @param {NodeListOf<HTMLAnchorElement>} anchors
+ * @param {HTMLElement} panel
+ * @param {HTMLElement} dfn
+ * @returns
+ */
+function createTrapListener(anchors, panel, dfn) {
+  const lastIndex = anchors.length - 1;
+  let currentIndex = 0;
+  /**
+   * @param {KeyboardEvent} event
+   */
+  return event => {
+    switch (event.key) {
+      // Hitting "Tab" traps us in a nice loop around elements.
+      case "Tab": {
+        event.preventDefault();
+        currentIndex += event.shiftKey ? -1 : +1;
+        if (currentIndex < 0) {
+          currentIndex = lastIndex;
+        } else if (currentIndex > lastIndex) {
+          currentIndex = 0;
+        }
+        anchors.item(currentIndex).focus();
+        break;
+      }
+
+      // Hitting "Enter" on an anchor releases the trap.
+      case "Enter":
+        hidePanel(panel);
+        break;
+
+      // Hitting "Escape" returns focus to dfn.
+      case "Escape":
+        hidePanel(panel);
+        dfn.focus();
+        return;
+    }
+  };
+}
+
+/** @param {HTMLElement | null} panel */
+function hidePanel(panel) {
+  if (!panel) return;
+  panel.hidden = true;
+  panel.classList.remove("docked");
+}
+})()</script><script src="https://www.w3.org/scripts/TR/2021/fixup.js"></script></body></html>
