@@ -85,7 +85,13 @@ description or lead sits **12** below its heading.
 | < 768    | mobile, 64  | drawer  | 20 / 24                | fluid       | 64     |
 
 - Prose measure is **720** wide; cards and tables use the full content width.
-- Spec pages add an "On this page" column of **240** at ≥ 1280 and use a 40 top padding.
+- Spec pages add an "On this page" column of **240** at ≥ 1280. They use the same left and top
+  padding as every other page, so breadcrumbs and title stay in place when moving between a
+  family page and a spec version (the Figma spec frames use 40 top and 32 left at 1280; this is a
+  deliberate change). Their prose is 720 wide, 688 at 1280 next to the "On this page" column.
+- Anchor targets land 16 below the header (`scroll-padding-top` on `html`, the only offset). The
+  "On this page" highlight uses the same offset, and the section that was jumped to stays
+  highlighted until the page is scrolled.
 - Sidebar: `px 16 / py 24`, 1 px `border-subtle` on the right, items separated by 2.
 - Home cards: 3 columns ≥ 1280, 2 columns 768–1279, 1 column < 768; gap 24 (16 on mobile).
 - Footer: `px 24 / py 24`, 1 px `border-subtle` on top; stacked below 1024 with `px 40` (20 on mobile).

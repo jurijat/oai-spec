@@ -206,11 +206,6 @@
   margin-bottom: 0;
   font-weight: 600;
   color: var(--color-text-primary);
-  scroll-margin-top: calc(var(--header-height) + 8px);
-}
-
-.doc section {
-  scroll-margin-top: calc(var(--header-height) + 8px);
 }
 
 .doc-h-num {

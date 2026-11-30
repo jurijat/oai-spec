@@ -63,10 +63,10 @@ export function PageShell({
             <main
               id="main"
               className={clsx(
-                'min-w-0 flex-1 px-5 pb-16 pt-6 md:px-10 md:pt-8 lg:px-12 lg:pb-20 lg:pt-10',
+                'min-w-0 flex-1 px-5 pb-16 pt-6 md:px-10 md:pt-8 lg:px-12 lg:pb-20 lg:pt-10 xl:pb-24 xl:pl-16 xl:pt-12 desk:pl-20 wide:pl-24 wide:pt-14',
                 variant === 'spec'
-                  ? 'xl:w-[784px] xl:flex-none xl:px-8 desk:w-[920px] desk:pl-20 desk:pr-[120px]'
-                  : 'xl:px-16 xl:pb-24 xl:pt-12 desk:px-20 wide:px-24 wide:pt-14',
+                  ? 'xl:w-[784px] xl:flex-none xl:pr-8 desk:w-[920px] desk:pr-[120px] wide:w-[936px]'
+                  : 'xl:pr-16 desk:pr-20 wide:pr-24',
               )}
             >
               <div className={variant === 'spec' ? 'max-w-prose' : 'max-w-content wide:max-w-wide'}>
@@ -76,7 +76,7 @@ export function PageShell({
             {toc ? (
               <aside
                 aria-label="On this page"
-                className="sticky top-header hidden max-h-[calc(100dvh-var(--header-height))] w-toc flex-none self-start overflow-y-auto pb-10 pr-6 pt-10 xl:block"
+                className="sticky top-header hidden max-h-[calc(100dvh-var(--header-height))] w-toc flex-none self-start overflow-y-auto pb-10 pr-6 pt-12 xl:block wide:pt-14"
               >
                 {toc}
               </aside>

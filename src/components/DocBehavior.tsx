@@ -52,31 +52,54 @@ function setupScrollSpy(): () => void {
   });
   if (!targets.length || !markers.size) return () => {};
   const tracked = targets.filter((target) => markers.has(target.id));
+  const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 8 || 0;
   let current = '';
-  const update = () => {
-    const offset = 96;
-    let active = tracked[0]?.id ?? '';
-    for (const target of tracked) {
-      if (target.getBoundingClientRect().top - offset <= 0) active = target.id;
-      else break;
-    }
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
-      active = tracked[tracked.length - 1]?.id ?? active;
-    }
+  let pinned: { id: string; scrollY: number } | null = null;
+  const mark = (active: string) => {
     if (active === current) return;
     current = active;
     markers.forEach((elements, id) =>
       elements.forEach((element) => element.toggleAttribute('data-active', id === active)),
     );
   };
+  const update = () => {
+    if (pinned && Math.abs(window.scrollY - pinned.scrollY) < 2) return mark(pinned.id);
+    pinned = null;
+    let active = tracked[0]?.id ?? '';
+    for (const target of tracked) {
+      if (target.getBoundingClientRect().top <= offset) active = target.id;
+      else break;
+    }
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+      active = tracked[tracked.length - 1]?.id ?? active;
+    }
+    mark(active);
+  };
+  const pinHash = () => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    pinned = markers.has(id) ? { id, scrollY: window.scrollY } : null;
+    update();
+  };
+  const onClick = (event: MouseEvent) => {
+    const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[href*="#"]');
+    if (link && link.pathname === window.location.pathname && link.hash === window.location.hash) {
+      requestAnimationFrame(pinHash);
+    }
+  };
   let frame = 0;
   const onScroll = () => {
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(update);
   };
-  update();
+  pinHash();
   window.addEventListener('scroll', onScroll, { passive: true });
-  return () => window.removeEventListener('scroll', onScroll);
+  window.addEventListener('hashchange', pinHash);
+  document.addEventListener('click', onClick);
+  return () => {
+    window.removeEventListener('scroll', onScroll);
+    window.removeEventListener('hashchange', pinHash);
+    document.removeEventListener('click', onClick);
+  };
 }
 
 export function DocBehavior({ anchorsUrl }: { anchorsUrl?: string }) {
