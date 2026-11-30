@@ -83,6 +83,7 @@ export type SpecFamily = {
   name: string;
   short: string;
   description: string;
+  summary: string;
   repository: string;
   latest: string;
   versions: SpecVersion[];

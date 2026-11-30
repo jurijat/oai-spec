@@ -3,9 +3,18 @@ import { MenuButton, SearchButton, SearchFieldButton } from '@/components/Drawer
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { REPOSITORY_URL, SITE_SHORT_NAME, withBase } from '@/lib/site';
 
-export function DocsHeader({ searchPlaceholder }: { searchPlaceholder: string }) {
+import clsx from 'clsx';
+
+type DocsHeaderProps = { searchPlaceholder: string; className?: string };
+
+export function DocsHeader({ searchPlaceholder, className }: DocsHeaderProps) {
   return (
-    <header className="sticky top-0 z-header flex h-header items-center justify-between border-b border-border-subtle bg-bg-primary px-6 max-lg:pl-5 max-lg:pr-3">
+    <header
+      className={clsx(
+        'sticky top-0 z-header flex h-header items-center justify-between border-b border-border-subtle bg-bg-primary px-6 max-lg:pl-5 max-lg:pr-3',
+        className,
+      )}
+    >
       <div className="flex items-center gap-4">
         <a
           href={withBase('/')}

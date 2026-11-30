@@ -619,7 +619,7 @@
   display: block;
   width: 121.6px;
   height: 32px;
-  background-color: var(--color-icon-primary);
+  background-color: currentColor;
   mask: url('../assets/logo.svg') no-repeat center / contain;
   -webkit-mask: url('../assets/logo.svg') no-repeat center / contain;
 }
@@ -799,6 +799,45 @@
   .registry-list td:nth-child(2):not(:empty)::before {
     content: none;
   }
+}
+
+:root:has(.lite-page) body {
+  background-color: var(--lite-bg-page);
+}
+
+.lite-search {
+  container-type: inline-size;
+}
+
+.lite-search-short {
+  display: none;
+}
+
+@container (max-width: 185px) {
+  .lite-search-full {
+    display: none;
+  }
+
+  .lite-search-short {
+    display: inline;
+  }
+}
+
+.lite-notes > * + * {
+  margin-top: 12px;
+}
+
+.lite-notes a {
+  color: var(--lite-accent-text);
+}
+
+.lite-notes a:hover {
+  text-decoration: underline;
+}
+
+.lite-notes code {
+  font-family: var(--font-family-mono);
+  font-size: var(--lite-mono-size);
 }
 
 @tailwind components;

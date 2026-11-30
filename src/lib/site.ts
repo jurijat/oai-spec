@@ -23,5 +23,8 @@ export const FOOTER_LINKS = [
   },
 ];
 
+export const COPYRIGHT_HOLDER = 'The Linux Foundation';
+export const LICENSE_URL = 'https://www.apache.org/licenses/LICENSE-2.0';
+
 export const COPYRIGHT =
   'Copyright © The Linux Foundation. Licensed under the Apache License, Version 2.0.';

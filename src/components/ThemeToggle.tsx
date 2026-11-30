@@ -3,6 +3,7 @@
 import clsx from 'clsx';
 import { useSyncExternalStore } from 'react';
 import { Icon } from '@/components/Icon';
+import { ICON_BUTTON } from '@/lib/icon-button';
 
 function subscribe(callback: () => void): () => void {
   const observer = new MutationObserver(callback);
@@ -27,16 +28,15 @@ export function toggleTheme(): void {
   } catch {}
 }
 
-export function ThemeToggle({ className }: { className?: string }) {
+type ThemeToggleProps = { className?: string; variant?: keyof typeof ICON_BUTTON };
+
+export function ThemeToggle({ className, variant = 'docs' }: ThemeToggleProps) {
   return (
     <button
       type="button"
       onClick={toggleTheme}
       aria-label="Toggle dark mode"
-      className={clsx(
-        'flex items-center justify-center rounded-full p-2 text-icon-primary transition-colors hover:bg-bg-secondary',
-        className,
-      )}
+      className={clsx(ICON_BUTTON[variant], className)}
     >
       <Icon name="moon" className="theme-icon-light" />
       <Icon name="sun" className="theme-icon-dark" />

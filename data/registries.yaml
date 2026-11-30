@@ -2,7 +2,7 @@
   name: Extension Field Registry
   shortName: Extensions
   lead: Specification extension fields (x-…) in use and where they apply.
-  summary: Specification extension fields (x-…) in use and where they apply
+  summary: Specification extension fields (x-...) in use
   order: 10
   columns:
     - { key: slug, label: Value, kind: slug, width: 260 }
@@ -46,7 +46,7 @@
   shortName: Tag Kinds
   lead: Values for the kind field of Tag Objects.
   summary: Values for the kind field of Tag Objects
-  order: 40
+  order: 25
   columns:
     - { key: slug, label: Value, kind: slug, width: 180 }
     - { key: description, label: Description, kind: markdown }

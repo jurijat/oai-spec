@@ -2,14 +2,17 @@
   name: OpenAPI Specification
   short: OpenAPI
   description: A standard, language-agnostic interface description for HTTP APIs.
+  summary: A standard, language-agnostic interface description for HTTP APIs. Lets humans and computers discover and understand a service without access to source code.
   repository: OAI/OpenAPI-Specification
 - id: arazzo
   name: Arazzo Specification
   short: Arazzo
   description: Describes sequences of API calls and their dependencies as workflows.
+  summary: Describes sequences of API calls and their dependencies as workflows, so they can be documented, tested and automated.
   repository: OAI/Arazzo-Specification
 - id: overlay
   name: Overlay Specification
   short: Overlay
   description: A format for repeatable modifications to OpenAPI descriptions.
+  summary: A format for repeatable modifications to OpenAPI descriptions, kept apart from the source documents so they can be applied again after every update.
   repository: OAI/Overlay-Specification

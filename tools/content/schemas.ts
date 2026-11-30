@@ -64,5 +64,5 @@ export async function loadSchemas(family: string): Promise<ParsedSchemas> {
 }
 
 function order(kind: string): number {
-  return ['schema', 'schema-base', 'dialect', 'meta'].indexOf(kind) + 1 || 99;
+  return ['schema', 'schema-base', 'meta', 'dialect'].indexOf(kind) + 1 || 99;
 }

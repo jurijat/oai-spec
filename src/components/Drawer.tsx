@@ -13,9 +13,14 @@ export function openSearch(): void {
   window.dispatchEvent(new CustomEvent(SEARCH_EVENT));
 }
 
-type DrawerProps = { children: ReactNode; controls?: ReactNode; className?: string };
+type DrawerProps = {
+  children: ReactNode;
+  controls?: ReactNode;
+  className?: string;
+  mobileOnly?: boolean;
+};
 
-export function Drawer({ children, controls, className }: DrawerProps) {
+export function Drawer({ children, controls, className, mobileOnly }: DrawerProps) {
   const [open, setOpen] = useState(false);
   const panel = useRef<HTMLElement>(null);
   const close = useCallback(() => setOpen(false), []);
@@ -52,7 +57,13 @@ export function Drawer({ children, controls, className }: DrawerProps) {
           open ? 'opacity-100' : 'pointer-events-none opacity-0',
         )}
       />
-      <div className="lg:-mb-[var(--footer-height)] lg:w-[240px] lg:flex-none lg:self-stretch lg:border-r lg:border-border-subtle xl:w-[256px] desk:w-sidebar">
+      <div
+        className={
+          mobileOnly
+            ? 'lg:hidden'
+            : 'lg:-mb-[var(--footer-height)] lg:w-[240px] lg:flex-none lg:self-stretch lg:border-r lg:border-border-subtle xl:w-[256px] desk:w-sidebar'
+        }
+      >
         <aside
           ref={panel}
           aria-label="Site navigation"
@@ -164,6 +175,27 @@ export function SearchFieldButton({ placeholder, size = 'md', className }: Searc
       <kbd className="rounded-2xs bg-bg-tertiary px-1 font-mono text-code-sm text-text-secondary">
         ⌘K
       </kbd>
+    </button>
+  );
+}
+
+export function LiteSearchButton({ placeholder, className }: SearchFieldButtonProps) {
+  return (
+    <button
+      type="button"
+      onClick={openSearch}
+      aria-label={placeholder}
+      className={clsx(
+        'lite-search flex h-9 min-w-0 max-w-lite-search flex-1 items-center gap-2 rounded-sm bg-lite-surface px-3 text-left transition-colors hover:bg-lite-surface-hover',
+        className,
+      )}
+    >
+      <Icon name="search" className="text-lite-secondary" />
+      <span className="min-w-0 flex-1 truncate text-lite-small text-lite-tertiary">
+        <span className="lite-search-full">{placeholder}</span>
+        <span className="lite-search-short">Search</span>
+      </span>
+      <kbd className="font-sans text-lite-small text-lite-tertiary">⌘K</kbd>
     </button>
   );
 }

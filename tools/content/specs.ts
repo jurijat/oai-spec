@@ -30,6 +30,7 @@ export type FamilyConfig = {
   name: string;
   short: string;
   description: string;
+  summary: string;
   repository: string;
 };
 
